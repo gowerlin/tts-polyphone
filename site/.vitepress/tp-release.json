@@ -1,0 +1,19 @@
+{
+  "skillVersion": "1.2.1",
+  "skillTag": "skill-v1.2.1",
+  "skillReleasedAt": null,
+  "proofreadVersion": "1.2.1",
+  "proofreadTag": "proofread-v1.2.1",
+  "proofreadMinSkill": "1.1.0",
+  "proofreadReleasedAt": null,
+  "assets": {
+    "skill": [
+      { "name": "tts-polyphone-v1.2.1.zip", "size": 232612, "sha256": "9c765dec3c6f0c2e05e5693d669d6b5f84f5195ef95f2a9f06d5d6c4428c8b1b" },
+      { "name": "tts-polyphone-v1.2.1.zip.sha256", "size": 91, "sha256": "d7239afbd0639fbb6fdf96fbb7c289cec18805fac83357685eced3f171eae0ed" }
+    ],
+    "proofread": [
+      { "name": "tts-polyphone-proofread-v1.2.1-installer.zip", "size": 112671, "sha256": "ab7105b8ec40ee3096e0f20a090455506af569b539b0dd306d1a239827c156a1" },
+      { "name": "tts-polyphone-proofread-v1.2.1-installer.zip.sha256", "size": 111, "sha256": "5cc3aa3c73ee9a18a76585acb71e09b49afd5860850a46b20c133a8b311d0574" }
+    ]
+  }
+}

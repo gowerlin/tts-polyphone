@@ -1,0 +1,68 @@
+# tts-polyphone 起始讀音詞表（通用詞條；格式見 references/lexicon-format.md）
+# 欄位（TAB 分隔；# 開頭是註解；第一個非註解列是表頭，欄位以表頭名稱對應）：
+#   原詞        稿件裡要處理的字串
+#   替換        同音字替換稿用的字串：和原詞等長、不同，也不能本來就出現在稿件裡（apply 會報錯）；可空＝只給 SSML／試聽清單用
+#   讀音        原詞的正確讀音（注音，音節以空白分隔；一聲不標，輕聲寫在音節前面 ˙ㄇㄜ）
+#   上下文條件  - ＝不限；否則以空白分隔的 前=<regex>／後=<regex>（Python re）：前＝原詞前面的文字以它結尾，後＝原詞後面的文字以它開頭
+#   適用        * ＝所有引擎；否則以逗號分隔的 引擎:聲音（例 edge-tts:zh-TW-HsiaoChenNeural；引擎:* ＝該引擎的所有聲音）。
+#               讀音對所有引擎都成立，「要不要換字」是某個聲音的實測結果，所以本表全部標成實測過的那個聲音
+#   status      confirmed-wrong＝預設套用（實測唸錯，或依規則一律替換）；needs-listen＝證據不足，預設不套用
+#   來源        依據（實測方式與結果、辭典依據）
+#   備註        為什麼這樣設上下文
+# 同一位置有多列符合時：原詞較長的優先，等長時檔案中較前面的優先。
+# 實測條件：edge-tts zh-TW-HsiaoChenNeural、語速 +0%；判讀＝同音字參考音比對（exact／clear，見 references/verify-method.md）。換聲音要重新驗證。
+原詞	替換	讀音	上下文條件	適用	status	來源	備註
+行號	杭號	ㄏㄤˊ ㄏㄠˋ	-	edge-tts:zh-TW-HsiaoChenNeural	confirmed-wrong	參考音比對：句中與單獨片語都唸 ㄒㄧㄥˊ（exact）	程式碼行號；同語系其他兩個 zh-TW 聲音也唸錯（clear）
+第一行	第一杭	ㄉㄧˋ ㄧ ㄏㄤˊ	後=(?!動|為|程(?!式)|政|銷)	edge-tts:zh-TW-HsiaoChenNeural	confirmed-wrong	參考音比對：唸 ㄒㄧㄥˊ（exact、clear）	「第一行動」「第一行程」是 ㄒㄧㄥˊ，不套；「第一行程式」照套
+百行	百杭	ㄅㄞˇ ㄏㄤˊ	前=[一二兩三四五六七八九十幾數] 後=(?!動|為|程(?!式)|政|銷|業)	edge-tts:zh-TW-HsiaoChenNeural	confirmed-wrong	參考音比對：兩百行、五百行程式碼唸 ㄒㄧㄥˊ（clear）	只套「數字＋百行」（行數）
+長什麼	掌什麼	ㄓㄤˇ ㄕㄣˊ ˙ㄇㄜ	後=樣	edge-tts:zh-TW-HsiaoChenNeural	confirmed-wrong	參考音比對：「長什麼樣」多數唸 ㄔㄤˊ（exact、clear）；教育部審訂表 長 ㄓㄤˇ（生長；辭典「長相」ㄓㄤˇ）	只套「長什麼樣（子）」
+去重	去蟲	ㄑㄩˋ ㄔㄨㄥˊ	後=([。，、；：！？」）]|複|$)	edge-tts:zh-TW-HsiaoChenNeural	confirmed-wrong	參考音比對：「也不去重。」唸 ㄓㄨㄥˋ（exact）	只套「去重」當一個詞（後接標點或「複」）；「去重要的」「去重新」不套
+量回應	良回應	ㄌㄧㄤˊ ㄏㄨㄟˊ ㄧㄥˋ	-	edge-tts:zh-TW-HsiaoChenNeural	confirmed-wrong	參考音比對：「量回應時間」唸 ㄌㄧㄤˋ（clear）	動詞「量」；名詞「增量」「變量」唸對，不能整字替換，所以帶上後面的詞
+重試	崇試	ㄔㄨㄥˊ ㄕˋ	-	edge-tts:zh-TW-HsiaoChenNeural	confirmed-wrong	人耳試聽唸成 ㄓㄨㄥˋ；整句參考音比對 exact	子句單獨判讀是 unsure，整句才判得出唸錯；替換字用「崇」（「蟲」曾被併詞）
+一行	一杭	ㄧ ㄏㄤˊ	前=(?<![統單唯同進執]) 後=(?!人|動|為|程(?!式)|政|銷|業|李|使|駛|走|事|進|得|不|嗎|醫|商|情|軍|旅|蹤|跡|徑|善|騙|賄)	edge-tts:zh-TW-HsiaoChenNeural	confirmed-wrong	參考音比對：「一行」多數唸 ㄒㄧㄥˊ（exact、clear）；教育部辭典「一行」ㄧ ㄏㄤˊ（單一的行列）	規則替換。排除 ㄒㄧㄥˊ：一行人、統一行動、單一行為、唯一行得通、一行程（程式除外）等
+行	杭	ㄏㄤˊ	前=(?:[0-9０-９]\s?|[零一二兩三四五六七八九十百千萬幾多數半整]) 後=(?!人|動|為|程(?!式)|政|銷|業|李|使|駛|走|事|進|得|不|嗎|醫|商|情|軍|旅|蹤|跡|徑|善|騙|賄)	edge-tts:zh-TW-HsiaoChenNeural	confirmed-wrong	參考音比對：「前／後 N 行」「N 行」多處唸 ㄒㄧㄥˊ；教育部審訂表 行 ㄏㄤˊ（行列）	規則替換：數字／量詞＋行（前四十行、十行、幾行、多行、整行、第二行…）；「一行」由上一列處理，排除詞同上
+那行	那杭	ㄋㄚˋ ㄏㄤˊ	後=(?!人|動|為|程(?!式)|政|銷|業|李|使|駛|走|事|進|得|不|嗎|醫|商|情|軍|旅|蹤|跡|徑|善|騙|賄)	edge-tts:zh-TW-HsiaoChenNeural	confirmed-wrong	參考音比對：多數唸 ㄒㄧㄥˊ	「最上面那行」；排除「那行不通」等
+空行	空杭	ㄎㄨㄥˋ ㄏㄤˊ	-	edge-tts:zh-TW-HsiaoChenNeural	confirmed-wrong	參考音比對：全部唸 ㄒㄧㄥˊ（exact）	空白行；「空」教育部 ㄎㄨㄥˋ、常用 ㄎㄨㄥ（政策表 accept）
+行尾	杭尾	ㄏㄤˊ ㄨㄟˇ	-	edge-tts:zh-TW-HsiaoChenNeural	confirmed-wrong	參考音比對：唸對居多、少數 unsure；依「行」ㄏㄤˊ 規則一併替換	一行的結尾（CRLF）
+長這	掌這	ㄓㄤˇ ㄓㄜˋ	後=(?:個)?樣	edge-tts:zh-TW-HsiaoChenNeural	confirmed-wrong	參考音比對：全部唸 ㄔㄤˊ（exact、clear）；教育部審訂表 長 ㄓㄤˇ（生長）	長這樣、長這個樣子
+長大	掌大	ㄓㄤˇ ㄉㄚˋ	-	edge-tts:zh-TW-HsiaoChenNeural	confirmed-wrong	參考音比對：唸 ㄔㄤˊ（exact）；教育部簡編本「長大」ㄓㄤˇ ㄉㄚˋ	成長義（慢慢長大）；修訂本另有 ㄔㄤˊ ㄉㄚˋ＝形貌壯碩
+往下長	往下掌	ㄨㄤˇ ㄒㄧㄚˋ ㄓㄤˇ	-	edge-tts:zh-TW-HsiaoChenNeural	confirmed-wrong	參考音比對：半數唸 ㄔㄤˊ（exact）；教育部審訂表 長 ㄓㄤˇ（生長）	問題一層一層往下長
+一直長	一直掌	ㄧ ㄓˊ ㄓㄤˇ	-	edge-tts:zh-TW-HsiaoChenNeural	confirmed-wrong	參考音比對：唸 ㄔㄤˊ（clear）；教育部審訂表 長 ㄓㄤˇ（生長）	一直長大、一直長出來
+選中	選眾	ㄒㄩㄢˇ ㄓㄨㄥˋ	-	edge-tts:zh-TW-HsiaoChenNeural	confirmed-wrong	參考音比對：唸 ㄓㄨㄥ（clear）；教育部審訂表 中 ㄓㄨㄥˋ（中的、中意）	精準選中
+誤中	誤眾	ㄨˋ ㄓㄨㄥˋ	-	edge-tts:zh-TW-HsiaoChenNeural	confirmed-wrong	參考音比對：唸 ㄓㄨㄥ（exact）；教育部審訂表 中 ㄓㄨㄥˋ（中的）	才可能誤中
+命中	命眾	ㄇㄧㄥˋ ㄓㄨㄥˋ	-	edge-tts:zh-TW-HsiaoChenNeural	confirmed-wrong	參考音比對：唸 ㄓㄨㄥ（clear）；教育部辭典「命中」ㄇㄧㄥˋ ㄓㄨㄥˋ	命中快取
+怎麼數	怎麼鼠	ㄗㄣˇ ˙ㄇㄜ ㄕㄨˇ	-	edge-tts:zh-TW-HsiaoChenNeural	confirmed-wrong	參考音比對：唸 ㄕㄨˋ（exact）；教育部審訂表 數 ㄕㄨˇ（動詞）	編號怎麼數
+開始數	開始鼠	ㄎㄞ ㄕˇ ㄕㄨˇ	-	edge-tts:zh-TW-HsiaoChenNeural	confirmed-wrong	參考音比對：唸 ㄕㄨˋ（clear）；教育部審訂表 數 ㄕㄨˇ（動詞）	從 001 開始數
+不教	不郊	ㄅㄨˋ ㄐㄧㄠ	-	edge-tts:zh-TW-HsiaoChenNeural	confirmed-wrong	參考音比對：唸 ㄐㄧㄠˋ（exact、clear）；教育部審訂表 教「單用作動詞時，音 ㄐㄧㄠ」	替換字用「郊」：「交」容易本來就出現在稿件裡（「不交」）
+量了	良了	ㄌㄧㄤˊ ˙ㄌㄜ	-	edge-tts:zh-TW-HsiaoChenNeural	confirmed-wrong	參考音比對：唸 ㄌㄧㄤˋ（exact）；教育部審訂表 量 ㄌㄧㄤˊ（以工具計算）	量了一下大小
+量不出來	良不出來	ㄌㄧㄤˊ ㄅㄨˋ ㄔㄨ ㄌㄞˊ	-	edge-tts:zh-TW-HsiaoChenNeural	confirmed-wrong	參考音比對：唸 ㄌㄧㄤˋ（exact）；教育部審訂表 量 ㄌㄧㄤˊ	上限量不出來
+輕量	輕亮	ㄑㄧㄥ ㄌㄧㄤˋ	-	edge-tts:zh-TW-HsiaoChenNeural	confirmed-wrong	參考音比對：唸 ㄌㄧㄤˊ（exact）；教育部審訂表 量 ㄌㄧㄤˋ（名詞：重量、容量）	輕量路線、輕量版
+重派	崇派	ㄔㄨㄥˊ ㄆㄞˋ	前=(?<![嚴尊注看偏貴保慎隆穩厚沉繁笨體側莊倚器輕負自鄭權承])	edge-tts:zh-TW-HsiaoChenNeural	confirmed-wrong	規則替換：「重」ㄔㄨㄥˊ＋單字動詞一律替換（多數實測唸 ㄓㄨㄥˋ）	排除 ㄓㄨㄥˋ 複合詞（嚴重、尊重、注重、看重…）
+重跑	崇跑	ㄔㄨㄥˊ ㄆㄠˇ	前=(?<![嚴尊注看偏貴保慎隆穩厚沉繁笨體側莊倚器輕負自鄭權承])	edge-tts:zh-TW-HsiaoChenNeural	confirmed-wrong	規則替換：「重」ㄔㄨㄥˊ＋單字動詞一律替換（多數實測唸 ㄓㄨㄥˋ）	排除 ㄓㄨㄥˋ 複合詞（嚴重、尊重、注重、看重…）
+重開	崇開	ㄔㄨㄥˊ ㄎㄞ	前=(?<![嚴尊注看偏貴保慎隆穩厚沉繁笨體側莊倚器輕負自鄭權承])	edge-tts:zh-TW-HsiaoChenNeural	confirmed-wrong	規則替換：「重」ㄔㄨㄥˊ＋單字動詞一律替換（實測對錯參半）	排除 ㄓㄨㄥˋ 複合詞（嚴重、尊重、注重、看重…）
+重做	崇做	ㄔㄨㄥˊ ㄗㄨㄛˋ	前=(?<![嚴尊注看偏貴保慎隆穩厚沉繁笨體側莊倚器輕負自鄭權承])	edge-tts:zh-TW-HsiaoChenNeural	confirmed-wrong	規則替換：「重」ㄔㄨㄥˊ＋單字動詞一律替換（實測多為 unsure）	排除 ㄓㄨㄥˋ 複合詞（嚴重、尊重、注重、看重…）
+重讀	崇讀	ㄔㄨㄥˊ ㄉㄨˊ	前=(?<![嚴尊注看偏貴保慎隆穩厚沉繁笨體側莊倚器輕負自鄭權承])	edge-tts:zh-TW-HsiaoChenNeural	confirmed-wrong	規則替換：「重」ㄔㄨㄥˊ＋單字動詞一律替換；教育部辭典「重讀」兩讀（ㄔㄨㄥˊ＝重新再讀）	排除 ㄓㄨㄥˋ 複合詞；語言學的「重讀」（加重語氣）是 ㄓㄨㄥˋ，稿件有這個用法時要加上下文條件
+重送	崇送	ㄔㄨㄥˊ ㄙㄨㄥˋ	前=(?<![嚴尊注看偏貴保慎隆穩厚沉繁笨體側莊倚器輕負自鄭權承])	edge-tts:zh-TW-HsiaoChenNeural	confirmed-wrong	規則替換：「重」ㄔㄨㄥˊ＋單字動詞一律替換（實測唸 ㄓㄨㄥˋ）	排除 ㄓㄨㄥˋ 複合詞（嚴重、尊重、注重、看重…）
+重講	崇講	ㄔㄨㄥˊ ㄐㄧㄤˇ	前=(?<![嚴尊注看偏貴保慎隆穩厚沉繁笨體側莊倚器輕負自鄭權承])	edge-tts:zh-TW-HsiaoChenNeural	confirmed-wrong	規則替換：「重」ㄔㄨㄥˊ＋單字動詞一律替換	排除 ㄓㄨㄥˋ 複合詞（嚴重、尊重、注重、看重…）
+重來	崇來	ㄔㄨㄥˊ ㄌㄞˊ	前=(?<![嚴尊注看偏貴保慎隆穩厚沉繁笨體側莊倚器輕負自鄭權承])	edge-tts:zh-TW-HsiaoChenNeural	confirmed-wrong	規則替換：「重」ㄔㄨㄥˊ＋單字動詞一律替換（多數實測唸 ㄓㄨㄥˋ）	排除 ㄓㄨㄥˋ 複合詞（嚴重、尊重、注重、看重…）
+重設	崇設	ㄔㄨㄥˊ ㄕㄜˋ	前=(?<![嚴尊注看偏貴保慎隆穩厚沉繁笨體側莊倚器輕負自鄭權承])	edge-tts:zh-TW-HsiaoChenNeural	confirmed-wrong	規則替換：「重」ㄔㄨㄥˊ＋單字動詞一律替換	排除 ㄓㄨㄥˋ 複合詞（嚴重、尊重、注重、看重…）
+重置	崇置	ㄔㄨㄥˊ ㄓˋ	前=(?<![嚴尊注看偏貴保慎隆穩厚沉繁笨體側莊倚器輕負自鄭權承])	edge-tts:zh-TW-HsiaoChenNeural	confirmed-wrong	規則替換：「重」ㄔㄨㄥˊ＋單字動詞一律替換	排除 ㄓㄨㄥˋ 複合詞（嚴重、尊重、注重、看重…）
+重構	崇構	ㄔㄨㄥˊ ㄍㄡˋ	前=(?<![嚴尊注看偏貴保慎隆穩厚沉繁笨體側莊倚器輕負自鄭權承])	edge-tts:zh-TW-HsiaoChenNeural	confirmed-wrong	規則替換：「重」ㄔㄨㄥˊ＋單字動詞一律替換（多數實測唸 ㄓㄨㄥˋ）	排除 ㄓㄨㄥˋ 複合詞（嚴重、尊重、注重、看重…）
+重裝	崇裝	ㄔㄨㄥˊ ㄓㄨㄤ	前=(?<![嚴尊注看偏貴保慎隆穩厚沉繁笨體側莊倚器輕負自鄭權承])	edge-tts:zh-TW-HsiaoChenNeural	confirmed-wrong	規則替換：「重」ㄔㄨㄥˊ＋單字動詞一律替換	排除 ㄓㄨㄥˋ 複合詞（嚴重、尊重、注重、看重…）
+重編	崇編	ㄔㄨㄥˊ ㄅㄧㄢ	前=(?<![嚴尊注看偏貴保慎隆穩厚沉繁笨體側莊倚器輕負自鄭權承])	edge-tts:zh-TW-HsiaoChenNeural	confirmed-wrong	規則替換：「重」ㄔㄨㄥˊ＋單字動詞一律替換	排除 ㄓㄨㄥˋ 複合詞（嚴重、尊重、注重、看重…）
+重連	崇連	ㄔㄨㄥˊ ㄌㄧㄢˊ	前=(?<![嚴尊注看偏貴保慎隆穩厚沉繁笨體側莊倚器輕負自鄭權承])	edge-tts:zh-TW-HsiaoChenNeural	confirmed-wrong	規則替換：「重」ㄔㄨㄥˊ＋單字動詞一律替換（實測唸 ㄓㄨㄥˋ）	排除 ㄓㄨㄥˋ 複合詞（嚴重、尊重、注重、看重…）
+重算	崇算	ㄔㄨㄥˊ ㄙㄨㄢˋ	前=(?<![嚴尊注看偏貴保慎隆穩厚沉繁笨體側莊倚器輕負自鄭權承])	edge-tts:zh-TW-HsiaoChenNeural	confirmed-wrong	規則替換：「重」ㄔㄨㄥˊ＋單字動詞一律替換（實測唸 ㄓㄨㄥˋ）	排除 ㄓㄨㄥˋ 複合詞（嚴重、尊重、注重、看重…）
+重錄	崇錄	ㄔㄨㄥˊ ㄌㄨˋ	前=(?<![嚴尊注看偏貴保慎隆穩厚沉繁笨體側莊倚器輕負自鄭權承])	edge-tts:zh-TW-HsiaoChenNeural	confirmed-wrong	規則替換：「重」ㄔㄨㄥˊ＋單字動詞一律替換	排除 ㄓㄨㄥˋ 複合詞（嚴重、尊重、注重、看重…）
+重掃	崇掃	ㄔㄨㄥˊ ㄙㄠˇ	前=(?<![嚴尊注看偏貴保慎隆穩厚沉繁笨體側莊倚器輕負自鄭權承])	edge-tts:zh-TW-HsiaoChenNeural	confirmed-wrong	規則替換：「重」ㄔㄨㄥˊ＋單字動詞一律替換（實測唸 ㄓㄨㄥˋ）	排除 ㄓㄨㄥˋ 複合詞（嚴重、尊重、注重、看重…）
+重述	崇述	ㄔㄨㄥˊ ㄕㄨˋ	前=(?<![嚴尊注看偏貴保慎隆穩厚沉繁笨體側莊倚器輕負自鄭權承])	edge-tts:zh-TW-HsiaoChenNeural	confirmed-wrong	規則替換：「重」ㄔㄨㄥˊ＋單字動詞一律替換	排除 ㄓㄨㄥˋ 複合詞（嚴重、尊重、注重、看重…）
+重問	崇問	ㄔㄨㄥˊ ㄨㄣˋ	前=(?<![嚴尊注看偏貴保慎隆穩厚沉繁笨體側莊倚器輕負自鄭權承])	edge-tts:zh-TW-HsiaoChenNeural	confirmed-wrong	規則替換：「重」ㄔㄨㄥˊ＋單字動詞一律替換（實測唸 ㄓㄨㄥˋ）	排除 ㄓㄨㄥˋ 複合詞（嚴重、尊重、注重、看重…）
+重排	崇排	ㄔㄨㄥˊ ㄆㄞˊ	前=(?<![嚴尊注看偏貴保慎隆穩厚沉繁笨體側莊倚器輕負自鄭權承])	edge-tts:zh-TW-HsiaoChenNeural	confirmed-wrong	規則替換：「重」ㄔㄨㄥˊ＋單字動詞一律替換（實測唸 ㄓㄨㄥˋ）	排除 ㄓㄨㄥˋ 複合詞（嚴重、尊重、注重、看重…）
+重推	崇推	ㄔㄨㄥˊ ㄊㄨㄟ	前=(?<![嚴尊注看偏貴保慎隆穩厚沉繁笨體側莊倚器輕負自鄭權承])	edge-tts:zh-TW-HsiaoChenNeural	confirmed-wrong	規則替換：「重」ㄔㄨㄥˊ＋單字動詞一律替換（實測唸 ㄓㄨㄥˋ）	排除 ㄓㄨㄥˋ 複合詞（嚴重、尊重、注重、看重…）
+重放	崇放	ㄔㄨㄥˊ ㄈㄤˋ	前=(?<![嚴尊注看偏貴保慎隆穩厚沉繁笨體側莊倚器輕負自鄭權承])	edge-tts:zh-TW-HsiaoChenNeural	confirmed-wrong	規則替換：「重」ㄔㄨㄥˊ＋單字動詞一律替換	排除 ㄓㄨㄥˋ 複合詞（嚴重、尊重、注重、看重…）
+重驗	崇驗	ㄔㄨㄥˊ ㄧㄢˋ	前=(?<![嚴尊注看偏貴保慎隆穩厚沉繁笨體側莊倚器輕負自鄭權承])	edge-tts:zh-TW-HsiaoChenNeural	confirmed-wrong	規則替換：「重」ㄔㄨㄥˊ＋單字動詞一律替換	排除 ㄓㄨㄥˋ 複合詞（嚴重、尊重、注重、看重…）
+重看	崇看	ㄔㄨㄥˊ ㄎㄢˋ	前=(?<![嚴尊注看偏貴保慎隆穩厚沉繁笨體側莊倚器輕負自鄭權承])	edge-tts:zh-TW-HsiaoChenNeural	confirmed-wrong	規則替換：「重」ㄔㄨㄥˊ＋單字動詞一律替換	排除 ㄓㄨㄥˋ 複合詞（嚴重、尊重、注重、看重…）
+重灌	崇灌	ㄔㄨㄥˊ ㄍㄨㄢˋ	前=(?<![嚴尊注看偏貴保慎隆穩厚沉繁笨體側莊倚器輕負自鄭權承])	edge-tts:zh-TW-HsiaoChenNeural	confirmed-wrong	規則替換：「重」ㄔㄨㄥˊ＋單字動詞一律替換	排除 ㄓㄨㄥˋ 複合詞（嚴重、尊重、注重、看重…）
+重抄	崇抄	ㄔㄨㄥˊ ㄔㄠ	前=(?<![嚴尊注看偏貴保慎隆穩厚沉繁笨體側莊倚器輕負自鄭權承])	edge-tts:zh-TW-HsiaoChenNeural	confirmed-wrong	規則替換：「重」ㄔㄨㄥˊ＋單字動詞一律替換	排除 ㄓㄨㄥˋ 複合詞（嚴重、尊重、注重、看重…）
+重審	崇審	ㄔㄨㄥˊ ㄕㄣˇ	前=(?<![嚴尊注看偏貴保慎隆穩厚沉繁笨體側莊倚器輕負自鄭權承])	edge-tts:zh-TW-HsiaoChenNeural	confirmed-wrong	規則替換：「重」ㄔㄨㄥˊ＋單字動詞一律替換	排除 ㄓㄨㄥˋ 複合詞（嚴重、尊重、注重、看重…）
+重寫	崇寫	ㄔㄨㄥˊ ㄒㄧㄝˇ	前=(?<![嚴尊注看偏貴保慎隆穩厚沉繁笨體側莊倚器輕負自鄭權承])	edge-tts:zh-TW-HsiaoChenNeural	confirmed-wrong	規則替換：「重」ㄔㄨㄥˊ＋單字動詞一律替換	排除 ㄓㄨㄥˋ 複合詞（嚴重、尊重、注重、看重…）
+重申	崇申	ㄔㄨㄥˊ ㄕㄣ	前=(?<![嚴尊注看偏貴保慎隆穩厚沉繁笨體側莊倚器輕負自鄭權承])	edge-tts:zh-TW-HsiaoChenNeural	confirmed-wrong	規則替換：「重」ㄔㄨㄥˊ＋單字動詞一律替換；教育部辭典「重申」ㄔㄨㄥˊ	排除 ㄓㄨㄥˋ 複合詞（嚴重、尊重、注重、看重…）

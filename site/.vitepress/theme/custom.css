@@ -1,0 +1,799 @@
+/* 配色：靛藍＋珊瑚（不沿用 meeting-minutes 與 Control Tower Portal 的配色） */
+:root {
+  --vp-c-brand-1: #3a45a8;
+  --vp-c-brand-2: #4652bd;
+  --vp-c-brand-3: #3a45a8;
+  --vp-c-brand-soft: rgba(58, 69, 168, 0.12);
+  --tp-coral: #b8471f;
+  --tp-coral-soft: rgba(184, 71, 31, 0.12);
+  --vp-home-hero-name-color: transparent;
+  --vp-home-hero-name-background: linear-gradient(120deg, #3a45a8 25%, #c75a2c);
+}
+
+.dark {
+  --vp-c-brand-1: #9aa5ff;
+  --vp-c-brand-2: #828ef2;
+  --vp-c-brand-3: #6b77de;
+  --vp-c-brand-soft: rgba(154, 165, 255, 0.16);
+  --tp-coral: #ff9f7a;
+  --tp-coral-soft: rgba(255, 159, 122, 0.16);
+  --vp-home-hero-name-background: linear-gradient(120deg, #9aa5ff 25%, #ff9f7a);
+}
+
+/* 導覽列：頂端選單 8 項放不下的寬度改用漢堡選單（沿用 meeting-minutes Portal 的做法）。
+   預設主題在 768 以上就顯示完整選單；放不下時「授權」以後的項目與「…」落在視窗外，還會讓整頁水平捲動。
+   這裡沿用預設主題 < 768 的做法：藏起選單與「…」、顯示漢堡鈕，按下打開 VPNavScreen（選單、外觀切換、GitHub）。
+   斷點依實測：有側欄的頁最右邊需要的寬度＋約 40px 給字型差異。選擇器多一層 .VPNav，權重高過預設主題的 scoped 樣式。 */
+@media (min-width: 768px) and (max-width: 1151px) {
+  .VPNav .VPNavBar .VPNavBarMenu,
+  .VPNav .VPNavBar .VPNavBarExtra {
+    display: none;
+  }
+  .VPNav .VPNavBar .VPNavBarHamburger {
+    display: flex;
+  }
+  header.VPNav .VPNavScreen {
+    display: block;
+  }
+}
+
+/* 下載區 */
+.tp-download {
+  margin: 24px 0;
+  padding: 20px 24px;
+  border: 1px solid var(--vp-c-divider);
+  border-radius: 12px;
+  background: var(--vp-c-bg-soft);
+}
+.tp-download-head {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 12px;
+  align-items: baseline;
+  font-size: 16px;
+}
+.tp-download-ver {
+  color: var(--vp-c-brand-1);
+  font-weight: 600;
+}
+.tp-download-date {
+  color: var(--vp-c-text-2);
+  font-size: 14px;
+}
+.tp-download-note {
+  margin: 8px 0 0 !important;
+  font-size: 14px;
+  color: var(--vp-c-text-2);
+}
+.tp-download-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 14px;
+}
+.tp-btn {
+  display: inline-block;
+  padding: 8px 18px;
+  border-radius: 20px;
+  font-weight: 600;
+  font-size: 14px;
+  text-decoration: none !important;
+  border: 1px solid var(--vp-c-brand-1);
+}
+.tp-btn.brand {
+  background: var(--vp-c-brand-1);
+  color: #fff !important;
+}
+.dark .tp-btn.brand {
+  color: #11143a !important;
+}
+.tp-btn.alt {
+  color: var(--vp-c-brand-1) !important;
+}
+.tp-download-table {
+  margin-top: 16px !important;
+  font-size: 14px;
+}
+.tp-download-sha {
+  margin: 8px 0 0 !important;
+  font-size: 13px;
+  color: var(--vp-c-text-2);
+}
+.tp-sha {
+  word-break: break-all;
+  font-size: 12px !important;
+}
+
+/* 步驟條 */
+.tp-steps {
+  list-style: none;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  gap: 12px;
+  padding: 0 !important;
+  margin: 20px 0 !important;
+}
+.tp-steps li {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  margin: 0 !important;
+  padding: 14px 16px;
+  border-radius: 10px;
+  background: var(--vp-c-bg-soft);
+  border-left: 3px solid var(--vp-c-brand-1);
+}
+.tp-step-no {
+  font-weight: 700;
+  color: var(--tp-coral);
+  font-size: 18px;
+}
+.tp-step-title {
+  font-weight: 600;
+}
+.tp-step-text {
+  font-size: 14px;
+  color: var(--vp-c-text-2);
+  line-height: 1.6;
+}
+
+.tp-version {
+  font-weight: 600;
+}
+
+/* 首頁 hero 與功能卡以下的內文區 */
+.tp-home {
+  max-width: 1152px;
+  margin: 0 auto;
+  padding: 8px 24px 48px;
+}
+@media (min-width: 640px) {
+  .tp-home {
+    padding: 8px 48px 64px;
+  }
+}
+.tp-home h2 {
+  margin: 40px 0 12px;
+  font-size: 22px;
+  font-weight: 600;
+  border-top: 1px solid var(--vp-c-divider);
+  padding-top: 24px;
+}
+.tp-home .tp-downloads {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 16px;
+}
+@media (min-width: 960px) {
+  .tp-home .tp-downloads {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+.tp-home .tp-downloads .tp-download {
+  margin: 0;
+}
+
+/* 首頁：讀音校正介紹（左文右圖，窄螢幕上下） */
+.tp-proofread {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 24px;
+  align-items: start;
+  margin: 16px 0 8px;
+}
+@media (min-width: 960px) {
+  .tp-proofread {
+    grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+    gap: 32px;
+  }
+}
+.tp-proofread-text p {
+  margin: 0 0 12px;
+  line-height: 1.75;
+}
+.tp-proofread-points {
+  list-style: none;
+  padding: 0 !important;
+  margin: 0 0 12px !important;
+  display: grid;
+  gap: 8px;
+}
+.tp-proofread-points li {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  margin: 0 !important;
+  padding: 8px 12px;
+  border-radius: 8px;
+  background: var(--vp-c-bg-soft);
+  font-weight: 600;
+}
+.tp-proofread-note {
+  font-size: 14px;
+  color: var(--vp-c-text-2);
+}
+.tp-proofread .tp-download {
+  margin: 12px 0;
+}
+.tp-proofread-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+.tp-proofread-shot {
+  margin: 0;
+}
+.tp-proofread-shot img {
+  width: 100%;
+  height: auto;
+  border-radius: 10px;
+  border: 1px solid var(--vp-c-divider);
+}
+.tp-proofread-shot figcaption {
+  margin-top: 6px;
+  font-size: 13px;
+  color: var(--vp-c-text-2);
+}
+
+/* 文件頁的截圖：外框；圖說是緊接在圖後面的 p.tp-caption */
+.vp-doc img[src*='/images/proofread/'] {
+  border-radius: 10px;
+  border: 1px solid var(--vp-c-divider);
+}
+.vp-doc p.tp-caption {
+  margin-top: 6px;
+  font-size: 13px;
+  color: var(--vp-c-text-2);
+}
+
+/* 首頁 hero 右側的示意動畫（TtsDemo）：取代預設的 hero 圖片位置 */
+.VPHero.has-image .image {
+  order: 3;
+  margin: 40px 0 0;
+}
+.VPHero.has-image .image-container {
+  display: block;
+  width: 100%;
+  max-width: 520px;
+  height: auto;
+  margin: 0 auto;
+  transform: none;
+}
+.VPHero.has-image .image-bg {
+  display: none;
+}
+/* 960～1151：預設主題已改成左右排，但文案區占 2/3，動畫卡片太窄、文字會被截斷。這段寬度維持上下排：
+   文案照預設主題的寬螢幕樣式（靠左、大字），動畫排在按鈕下方、靠左，最寬 520px。1152 起才左右排（同導覽列改回完整選單的寬度）。
+   斷點依 768～1440 每 32px 的量測（卡片內文字截斷 0、整頁沒有水平捲動） */
+@media (min-width: 960px) and (max-width: 1151px) {
+  .VPHero.has-image .container {
+    flex-direction: column;
+  }
+  .VPHero.has-image .main {
+    width: 100%;
+  }
+  .VPHero.has-image .image {
+    flex-grow: 0;
+    min-height: 0;
+  }
+  .VPHero.has-image .image-container {
+    margin: 0;
+  }
+}
+@media (min-width: 1152px) {
+  .VPHero.has-image .image {
+    order: 2;
+    display: flex;
+    align-items: center;
+    min-width: 0;
+    margin: 0 0 0 48px;
+  }
+  .VPHero.has-image .image-container {
+    max-width: 500px;
+    margin: 0 0 0 auto;
+  }
+}
+
+.tp-demo {
+  margin: 0;
+  min-width: 0;
+  text-align: left;
+}
+.tp-demo-sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+  border: 0;
+}
+.tp-demo-card {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 16px;
+  border: 1px solid var(--vp-c-divider);
+  border-top: 3px solid var(--vp-c-brand-1);
+  border-radius: 12px;
+  background: var(--vp-c-bg-soft);
+  box-shadow: 0 12px 32px rgba(30, 34, 90, 0.1);
+  font-size: 13px;
+  line-height: 1.5;
+  color: var(--vp-c-text-1);
+}
+.dark .tp-demo-card {
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.4);
+}
+.tp-demo-icon {
+  flex: none;
+  width: 14px;
+  height: 14px;
+  fill: currentColor;
+}
+
+/* 檔名列 */
+.tp-demo-head {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+}
+.tp-demo-head > .tp-demo-icon {
+  color: var(--vp-c-brand-1);
+}
+.tp-demo-file {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-weight: 600;
+}
+.tp-demo-meta {
+  flex: none;
+  font-size: 12px;
+  color: var(--vp-c-text-2);
+}
+.tp-demo-tag {
+  flex: none;
+  margin-left: auto;
+  padding: 0 8px;
+  border-radius: 4px;
+  background: var(--tp-coral-soft);
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 20px;
+  color: var(--tp-coral);
+}
+
+/* 六個步驟：圓點串成一條線 */
+.tp-demo-track {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: 2px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.tp-demo-track::before {
+  content: '';
+  position: absolute;
+  top: 10px;
+  left: calc(100% / 12);
+  right: calc(100% / 12);
+  height: 2px;
+  background: var(--vp-c-divider);
+}
+.tp-demo-track li {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  min-width: 0;
+  margin: 0;
+  color: var(--vp-c-text-3);
+  transition: color 0.3s;
+}
+.tp-demo-track li.is-current {
+  color: var(--vp-c-brand-1);
+}
+.tp-demo-track li.is-done {
+  color: var(--vp-c-text-2);
+}
+.tp-demo-dot {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 22px;
+  height: 22px;
+  border: 2px solid currentColor;
+  border-radius: 50%;
+  background: var(--vp-c-bg-soft);
+  font-size: 11px;
+  font-weight: 700;
+  line-height: 1;
+  transition: background-color 0.3s, border-color 0.3s;
+}
+.tp-demo-track li.is-current .tp-demo-dot {
+  background: var(--vp-c-brand-soft);
+}
+.tp-demo-track li.is-done .tp-demo-dot {
+  border-color: var(--vp-c-brand-1);
+  background: var(--vp-c-brand-1);
+  color: var(--vp-c-bg);
+}
+.tp-demo-dot svg {
+  width: 12px;
+  height: 12px;
+  fill: currentColor;
+}
+.tp-demo-step {
+  max-width: 100%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-size: 12px;
+  font-weight: 600;
+}
+@media (max-width: 419px) {
+  .tp-demo-step {
+    font-size: 11px;
+    letter-spacing: -0.02em;
+  }
+}
+
+/* 疊在同一格的內容：高度取最高的一層，切換時不改變版面 */
+.tp-demo-stack {
+  display: grid;
+}
+.tp-demo-stack > * {
+  grid-area: 1 / 1;
+  min-width: 0;
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 0.4s, visibility 0.4s;
+}
+.tp-demo-stack > .is-on {
+  opacity: 1;
+  visibility: visible;
+}
+
+.tp-demo-panel-title {
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  color: var(--vp-c-text-2);
+}
+.tp-demo-panel-title em {
+  margin-left: 8px;
+  padding: 0 6px;
+  border-radius: 4px;
+  background: var(--tp-coral-soft);
+  font-style: normal;
+  font-weight: 600;
+  color: var(--tp-coral);
+}
+.tp-demo-panel-title em.is-alt {
+  background: var(--vp-c-brand-soft);
+  color: var(--vp-c-brand-1);
+}
+
+.tp-demo-panel {
+  margin-top: -4px;
+  padding: 10px 12px;
+  border: 1px solid var(--vp-c-divider);
+  border-radius: 10px;
+  background: var(--vp-c-bg);
+}
+
+/* 文稿 */
+.tp-demo-lines,
+.tp-demo-subs {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.tp-demo-lines li {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  min-width: 0;
+  margin: 0;
+  padding-bottom: 14px;
+  line-height: 22px;
+}
+/* 文稿這一層：注音排在字的下方（絕對定位、不撐寬這一行），所以這裡不裁切 */
+.tp-demo-lines .tp-demo-text {
+  overflow: visible;
+}
+.tp-demo-no {
+  flex: none;
+  width: 16px;
+  font-family: var(--vp-font-family-mono);
+  font-size: 11px;
+  color: var(--vp-c-text-3);
+  text-align: right;
+}
+.tp-demo-text {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+/* 破音字：字下方預留注音的位置（一開始就佔位，只切換透明度） */
+.tp-demo-hit {
+  position: relative;
+  display: inline-block;
+  margin: 0 1px;
+  vertical-align: top;
+}
+.tp-demo-word {
+  display: inline-grid;
+  padding: 0 2px;
+  border-radius: 3px;
+  border: 1px solid transparent;
+  transition: background-color 0.3s, border-color 0.3s;
+}
+.tp-demo-word > span {
+  grid-area: 1 / 1;
+  transition: opacity 0.3s;
+}
+.tp-demo-swap {
+  opacity: 0;
+}
+.tp-demo-read {
+  position: absolute;
+  top: 100%;
+  left: 50%;
+  transform: translateX(-50%);
+  white-space: nowrap;
+  font-size: 10px;
+  line-height: 14px;
+  letter-spacing: 0.02em;
+  color: var(--tp-coral);
+  opacity: 0;
+  transition: opacity 0.3s;
+}
+.tp-demo-hit.is-found .tp-demo-word {
+  background: var(--tp-coral-soft);
+  color: var(--tp-coral);
+  font-weight: 600;
+}
+.tp-demo-hit.is-found .tp-demo-read {
+  opacity: 1;
+}
+.tp-demo-hit.is-swapped .tp-demo-orig {
+  opacity: 0;
+}
+.tp-demo-hit.is-swapped .tp-demo-swap {
+  opacity: 1;
+}
+.tp-demo-hit.is-swapped .tp-demo-word {
+  background: var(--vp-c-brand-soft);
+  color: var(--vp-c-brand-1);
+}
+/* Azure：不換字，字外面框起來代表包了 <phoneme>，注音照舊標在下方 */
+.tp-demo-lines.is-azure .tp-demo-hit.is-found .tp-demo-word {
+  border-color: var(--vp-c-brand-1);
+  background: var(--vp-c-brand-soft);
+  color: var(--vp-c-brand-1);
+}
+.tp-demo-lines.is-azure .tp-demo-read {
+  color: var(--vp-c-brand-1);
+}
+
+/* 合成 */
+.tp-demo-synth {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 10px;
+}
+.tp-demo-synth-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.tp-demo-chip {
+  flex: none;
+  padding: 0 8px;
+  border-radius: 4px;
+  background: var(--vp-c-brand-soft);
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 20px;
+  color: var(--vp-c-brand-1);
+}
+.tp-demo-voice {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-size: 12px;
+  color: var(--vp-c-text-2);
+}
+.tp-demo-clock {
+  flex: none;
+  margin-left: auto;
+  font-family: var(--vp-font-family-mono);
+  font-size: 12px;
+  color: var(--vp-c-text-2);
+}
+.tp-demo-wave {
+  width: 100%;
+  height: 34px;
+}
+.tp-demo-wave rect {
+  fill: var(--vp-c-divider);
+  transition: fill 0.25s;
+}
+.tp-demo-wave rect.is-done {
+  fill: var(--tp-coral);
+}
+.tp-demo-synth-out {
+  display: flex;
+  gap: 8px;
+  font-family: var(--vp-font-family-mono);
+  font-size: 11px;
+  color: var(--vp-c-text-2);
+}
+.tp-demo-synth-out span {
+  padding: 0 6px;
+  border: 1px solid var(--vp-c-divider);
+  border-radius: 4px;
+  line-height: 18px;
+}
+
+/* 字幕 */
+.tp-demo-subs li {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+  margin: 0;
+  line-height: 32px;
+}
+.tp-demo-time {
+  flex: none;
+  font-family: var(--vp-font-family-mono);
+  font-size: 11px;
+  color: var(--vp-c-text-2);
+}
+.tp-demo-fix {
+  display: inline-grid;
+  margin: 0 1px;
+  padding: 0 2px;
+  border-radius: 3px;
+  background: var(--vp-c-brand-soft);
+  color: var(--vp-c-brand-1);
+  font-weight: 600;
+  line-height: 20px;
+  transition: background-color 0.3s, color 0.3s;
+}
+.tp-demo-fix > span {
+  grid-area: 1 / 1;
+  transition: opacity 0.3s;
+}
+.tp-demo-fix .tp-demo-orig {
+  opacity: 0;
+}
+/* 還原之前字幕帶著替換字 */
+.tp-demo-fix .tp-demo-swap {
+  opacity: 1;
+}
+.tp-demo-fix.is-restored {
+  background: var(--tp-coral-soft);
+  color: var(--tp-coral);
+}
+.tp-demo-fix.is-restored .tp-demo-orig {
+  opacity: 1;
+}
+.tp-demo-fix.is-restored .tp-demo-swap {
+  opacity: 0;
+}
+.tp-demo-ok {
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  margin-left: auto;
+  padding: 0 6px;
+  border-radius: 999px;
+  border: 1px solid var(--vp-c-brand-1);
+  font-size: 11px;
+  font-weight: 600;
+  line-height: 18px;
+  color: var(--vp-c-brand-1);
+  opacity: 0;
+  transition: opacity 0.3s;
+}
+.tp-demo-ok svg {
+  width: 11px;
+  height: 11px;
+  fill: currentColor;
+}
+.tp-demo-subs li.is-ok .tp-demo-ok {
+  opacity: 1;
+}
+@media (max-width: 419px) {
+  .tp-demo-subs .tp-demo-time {
+    font-size: 10px;
+  }
+}
+
+/* 狀態列 */
+.tp-demo-status {
+  min-height: 28px;
+  align-items: center;
+  font-size: 12.5px;
+  color: var(--vp-c-text-2);
+}
+.tp-demo-status > span {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.tp-demo-final {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  justify-self: start;
+  max-width: 100%;
+  padding: 3px 12px;
+  border-radius: 999px;
+  background: var(--tp-coral);
+  color: var(--vp-c-bg);
+}
+.tp-demo-final strong {
+  flex: none;
+  font-size: 13px;
+}
+.tp-demo-final span {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.tp-demo-controls {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  height: 34px;
+  margin-top: 10px;
+}
+.tp-demo-pause {
+  padding: 4px 12px;
+  border: 1px solid var(--vp-c-divider);
+  border-radius: 999px;
+  font-size: 12px;
+  color: var(--vp-c-text-2);
+  transition: border-color 0.25s, color 0.25s;
+}
+.tp-demo-pause:hover {
+  border-color: var(--vp-c-brand-1);
+  color: var(--vp-c-brand-1);
+}
+.tp-demo-pause:focus-visible {
+  outline: 2px solid var(--vp-c-brand-1);
+  outline-offset: 2px;
+}
+.tp-demo-still-note {
+  font-size: 12px;
+  line-height: 32px;
+  color: var(--vp-c-text-2);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .tp-demo *,
+  .tp-demo *::before,
+  .tp-demo *::after {
+    transition: none !important;
+  }
+}

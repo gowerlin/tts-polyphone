@@ -1,0 +1,181 @@
+/* vitepress-portal-layout：版面（寬螢幕加寬主內容、左右可收合）
+ *
+ * 以 VitePress 1.6.4 預設主題驗證。預設主題把整個版面限制在 --vp-layout-max-width（1440px）置中，
+ * 寬螢幕時側欄左邊、本頁目錄右邊各一整塊留白；有本頁目錄的頁面，內容另外限制在 688px
+ * （.VPDoc.has-aside .content-container）。這裡：
+ *   - ≥ 1440：版面上限改成整個視窗（側欄貼齊左緣、本頁目錄貼齊右緣），多出的寬度給主內容
+ *   - ≥ 960：拿掉 688px 上限；純文字（段落、清單、引言、提示框、details）保留行長上限 --pl-doc-text-max，
+ *     表格、程式碼、圖（figure、Mermaid、寬 SVG）用滿主內容寬度
+ *   - 沒有側欄的文件頁（sidebar: false）：≥ 1440 拿掉預設主題的 1104／784px 上限（960～1439 是 992／752px，維持原樣），
+ *     有沒有本頁目錄都一樣；行長與表格規則和有側欄的頁面相同
+ *   - 首頁（layout: home）：≥ 1440 的導覽列與頁尾維持預設主題的寬度（--pl-home-layout-max-width，預設 1440px）
+ *   - 收合：<html> 的 pl-sidebar-collapsed／pl-aside-collapsed（layout-state.ts、components/LayoutToggles.vue）
+ *   - 網站名稱（v1.1.5）：有側欄的頁、≥ 960 時，側欄上方那一格裡的 logo 與名稱水平置中（收合時也是）；放不下時靠左、省略號截斷
+ *   - 960 以下不動（側欄是抽屜）；首頁（layout: home）的內容有自己的 1152px 版面，不受影響
+ *   - 顏色只用 VitePress 主題變數（--vp-c-*），站點自帶品牌色
+ *
+ * 權重：預設主題的元件樣式是 scoped（多一個屬性選擇器），這裡的覆寫以 html:root 或 html.<狀態 class> 開頭，
+ * 權重一定比較高，不靠載入順序。升級 VitePress 時要重看的選擇器列在 references/selectors.md。 */
+
+:root {
+  /* 純文字的行長上限：約 80 個全形字。站點可在自己的 CSS 覆寫 */
+  --pl-doc-text-max: 80em;
+  /* 首頁（layout: home）在 ≥ 1440 時的版面上限（導覽列、頁尾）：預設主題原本的值。站點改過 --vp-layout-max-width 時跟著改 */
+  --pl-home-layout-max-width: 1440px;
+  /* 收合鈕的陰影；站點可覆寫 */
+  --pl-shadow: var(--vp-shadow-2);
+}
+
+/* Mermaid 的 HTML 標籤（v1.1.9）：Mermaid 把標籤包在 foreignObject > div > span > p 裡，以外層 div 的行高（行內 line-height: 1.5）
+   量好標籤大小，畫出剛好的 foreignObject（overflow: hidden）。放進頁面後 <p> 套到預設主題的 .vp-doc p（行高 28px），每行比量的
+   時候高，多行標籤的最後一行會被切掉。這裡讓頁面上 Mermaid 標籤的 <p> 沿用量測時的行高；所有寬度都要（不放在 media query 裡）。
+   只比對 Mermaid：宿主是 .mermaid，或 Mermaid 輸出的 SVG（有 aria-roledescription），站點自寫、用別的 class 的 Mermaid 元件也蓋得到；
+   手寫的 foreignObject 不受影響。權重 (0,2,3) 高於 .vp-doc p 的 (0,1,1)。margin 不必處理：Mermaid 在 SVG 裡自帶 #<id> p { margin: 0 }。
+   放大檢視層的同類規則在 figure-zoom.css（.pl-zoom-canvas foreignObject p） */
+.vp-doc :is(.mermaid, svg[aria-roledescription]) foreignObject p {
+  line-height: inherit;
+}
+
+@media (min-width: 960px) {
+  html:root .VPDoc.has-aside .content-container {
+    max-width: none;
+  }
+  /* 頁面的 Markdown 包在 .vp-doc 底下的一層 div 裡；要限制行長的自訂區塊加 class pl-text-width */
+  .vp-doc > div > :is(p, ul, ol, dl, blockquote, details, .custom-block),
+  .vp-doc .pl-text-width {
+    max-width: var(--pl-doc-text-max);
+  }
+
+  /* 左側選單收合：側欄移出畫面，內容、本頁目錄下拉（960～1280）往左補滿 */
+  html.pl-sidebar-collapsed .VPSidebar {
+    visibility: hidden;
+    opacity: 0;
+    transform: translateX(-100%);
+    transition: none;
+  }
+  html.pl-sidebar-collapsed .VPContent.has-sidebar,
+  html.pl-sidebar-collapsed .VPLocalNav.has-sidebar,
+  html.pl-sidebar-collapsed .VPNavBar.has-sidebar .divider {
+    padding-left: 0;
+  }
+  html.pl-sidebar-collapsed .VPLocalNavOutlineDropdown .items {
+    left: 32px;
+  }
+  /* 側欄原本墊在網站名稱底下；收合後名稱那一格自己補底色，捲動的內容不會透出來 */
+  html.pl-sidebar-collapsed .VPNavBar.has-sidebar .title {
+    background-color: var(--vp-nav-bg-color);
+  }
+
+  /* 網站名稱置中（v1.1.5）：有側欄的頁，側欄上方那一格（.container > .title，寬 --vp-sidebar-width）裡的 logo 與名稱水平置中，
+     側欄收合時也一樣。格本身（寬、左右 padding 32px、高）與名稱連結 a.title 的方塊（底線的範圍）都不變：
+     a.title 左右各放一個伸縮的空白（::before／::after），兩個空白各往外延伸 16px（負 margin），
+     所以名稱以整格的中心置中，最寬可用「格寬 − 32px」（距格的左右緣至少 16px），比 a.title 寬時左右對稱地超出它。
+     放不下時兩個空白縮成 0、名稱文字以省略號截斷，從距格左緣 16px 開始（不溢出格外）。
+     首頁、沒有側欄的頁、960 以下（側欄是抽屜）不套用 */
+  html:root .VPNavBar.has-sidebar .VPNavBarTitle > .title::before,
+  html:root .VPNavBar.has-sidebar .VPNavBarTitle > .title::after {
+    content: '';
+    flex: 1 1 0;
+    min-width: 0;
+  }
+  html:root .VPNavBar.has-sidebar .VPNavBarTitle > .title::before {
+    margin-left: -16px;
+  }
+  html:root .VPNavBar.has-sidebar .VPNavBarTitle > .title::after {
+    margin-right: -16px;
+  }
+  /* 預設主題放名稱的 span（沒有 class；logo 是 img.logo）：可以縮小，放不下時以省略號截斷 */
+  html:root .VPNavBar.has-sidebar .VPNavBarTitle > .title > span:not([class]) {
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+}
+
+@media (min-width: 1280px) {
+  /* 右側本頁目錄收合 */
+  html.pl-aside-collapsed .VPDoc .aside {
+    display: none;
+  }
+}
+
+@media (min-width: 1440px) {
+  html:root {
+    --vp-layout-max-width: 100vw;
+  }
+  /* 首頁不加寬：導覽列與頁尾維持原本的寬度，不貼到視窗兩邊（不支援 :has() 的瀏覽器維持 v1.0.0 的樣子：撐滿） */
+  html:root:has(.VPContent.is-home) {
+    --vp-layout-max-width: var(--pl-home-layout-max-width);
+  }
+  /* 沒有側欄的文件頁：拿掉外框 1104px 與內容 784px 的上限，和有側欄的頁面一樣用滿寬度 */
+  html:root .VPDoc:not(.has-sidebar) .container,
+  html:root .VPDoc:not(.has-sidebar) .content {
+    max-width: none;
+  }
+  /* 側欄與網站名稱那一格固定是 --vp-sidebar-width（預設主題在這裡用 100% 與 100vw 混算，會差半個捲軸寬）。
+     v1.1.5：只選那一格（.container > .title）。v1.1.4 以前的 .VPNavBar.has-sidebar .title 也選到格裡的名稱連結 a.title
+     （同樣是 class title），a.title 變成 272px 寬、左 padding 32px，名稱離格左緣 64px、超出格右緣 32px */
+  html:root .VPSidebar,
+  html:root .VPNavBar.has-sidebar .container > .title {
+    padding-left: 32px;
+    width: var(--vp-sidebar-width);
+  }
+}
+
+/* ── 收合鈕：固定在側欄與內容的交界，收合後移到視窗邊緣 ─────────────── */
+.pl-layout-toggle {
+  display: none;
+  position: fixed;
+  top: calc(var(--vp-nav-height) + var(--vp-layout-top-height, 0px) + 12px);
+  z-index: calc(var(--vp-z-index-nav) - 1);
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  padding: 0;
+  border: 1px solid var(--vp-c-divider);
+  border-radius: 999px;
+  background-color: var(--vp-c-bg);
+  color: var(--vp-c-text-2);
+  box-shadow: var(--pl-shadow);
+  cursor: pointer;
+}
+.pl-layout-toggle:hover {
+  border-color: var(--vp-c-brand-1);
+  color: var(--vp-c-brand-1);
+}
+.pl-layout-toggle:focus-visible {
+  outline: 2px solid var(--vp-c-brand-1);
+  outline-offset: 2px;
+}
+@media (min-width: 960px) {
+  .pl-layout-toggle.is-sidebar {
+    display: flex;
+    left: calc(var(--vp-sidebar-width) - 14px);
+  }
+  html.pl-sidebar-collapsed .pl-layout-toggle.is-sidebar {
+    left: 4px;
+  }
+}
+@media (min-width: 1280px) {
+  /* 本頁目錄：VPDoc 右側 padding 32px＋目錄欄 256px（含左 padding 32px） */
+  .pl-layout-toggle.is-aside {
+    display: flex;
+    right: calc(32px + 256px - 14px);
+  }
+  html.pl-aside-collapsed .pl-layout-toggle.is-aside {
+    right: 4px;
+  }
+}
+@media (min-width: 1280px) and (max-width: 1439.98px) {
+  /* 沒有側欄的文件頁：預設主題把外框限制在 992px 置中，本頁目錄不在視窗右緣；收合鈕放在內容與本頁目錄的交界
+     （外框右緣距視窗右緣 (100% − 992px) ÷ 2，再加目錄欄 256px）。≥ 1440 外框不再限制，回到上面的位置 */
+  .VPDoc:not(.has-sidebar) .pl-layout-toggle.is-aside {
+    right: calc((100% - 992px) / 2 + 256px - 14px);
+  }
+}
+@media print {
+  .pl-layout-toggle {
+    display: none !important;
+  }
+}

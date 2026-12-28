@@ -1,0 +1,13 @@
+# 打包產物、測試輸出、本機產物與網站建置，不進版控
+*.zip
+*.zip.sha256
+__pycache__/
+*.pyc
+_out/
+node_modules/
+site/.vitepress/cache/
+site/.vitepress/dist/
+.sonar/
+# tts-polyphone 的工作目錄（報告、快取、模型）與影片的輸出
+.tts-polyphone/
+fixed/

@@ -1,0 +1,12 @@
+# 文字檔一律以 LF 存進 git、checkout 也是 LF（和開發用的 repo 相同；Windows 上 core.autocrlf=true 也不會改成 CRLF）。
+# 讀音校正的 .cmd 要 CRLF：寫在它的版本目錄的 .gitattributes（那一層的規則優先）。
+* text=auto eol=lf
+*.sh text eol=lf
+*.command text eol=lf
+*.zip binary
+*.png binary
+*.jpg binary
+*.mp3 binary
+*.mp4 binary
+*.wav binary
+*.onnx binary

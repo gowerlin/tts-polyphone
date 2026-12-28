@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="tts-polyphone">
+  <rect x="4" y="4" width="56" height="56" rx="14" fill="#3a45a8"/>
+  <path d="M15 37V27M21 41V23M27 35V29M33 44V20M39 38V26M45 33V31" stroke="#ffffff" stroke-width="3.6" stroke-linecap="round" fill="none"/>
+  <path d="M42 22l9-8" stroke="#ff9f7a" stroke-width="4.2" stroke-linecap="round" fill="none"/>
+</svg>

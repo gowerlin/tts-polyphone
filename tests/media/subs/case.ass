@@ -1,0 +1,28 @@
+[Script Info]
+; 邊界測試（自寫）：Format 欄位順序不同、文字含逗號、{\b1}、\N、Comment:、雙語兩樣式、事件沒有照時間排
+Title: 邊界
+ScriptType: v4.00+
+WrapStyle: 0
+PlayResX: 1280
+PlayResY: 720
+
+[V4+ Styles]
+Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
+Style: ZH,Noto Sans TC,48,&H00FFFFFF,&H000000FF,&H00000000,&H64000000,0,0,0,0,100,100,0,0,1,2,1,2,10,10,30,1
+Style: EN,Arial,32,&H00FFFFFF,&H000000FF,&H00000000,&H64000000,0,0,0,0,100,100,0,0,1,2,1,8,10,10,30,1
+
+[Events]
+Format: Start, End, Layer, Style, Name, MarginL, MarginR, MarginV, Effect, Text
+Dialogue: 0:00:02.50,0:00:04.00,0,ZH,,0,0,0,,{\b1}失敗就{\b0}崇試。
+Dialogue: 0:00:01.00,0:00:02.50,0,ZH,,0,0,0,,請看{註解 杭號註}杭號，
+Dialogue: 0:00:01.00,0:00:02.50,1,ZH,,0,0,0,,{\bord4\3c&H000000&}請看{註解 杭號註}杭號，
+Dialogue: 0:00:01.00,0:00:02.50,0,EN,,0,0,0,,Please look at the line number, then retry.
+Comment: 0:00:01.00,0:00:02.50,0,ZH,,0,0,0,,崇試 這行是註解，不是字幕
+Dialogue: 0:00:04.20,0:00:06.00,0,ZH,,0,0,0,,字幕要對得上\N原文，
+Dialogue: 0:00:04.20,0:00:06.00,0,EN,,0,0,0,,The subtitles must match\Nthe script,
+Dialogue: 0:00:06.00,0:00:07.50,0,ZH,,0,0,0,,{\k20}才不會{\k30}留下奇怪的字。
+Dialogue: 0:00:08.00,0:00:09.00,0,ZH,,0,0,0,,英文 A&B\h照原樣。
+
+[Fonts]
+fontname: fake_0.ttf
+M3!QD!%-MD38$X0%()%A$#!_)2FAKE
