@@ -75,4 +75,4 @@ description: tts-polyphone 的讀音詞表四層（固定、累積、自訂、�
 
 - 切換：命令列 `--standard moe-strict` ＞ 專案的 `<工作目錄>/config.json` ＞ 共用區的 `config.json`（`{"standard": "moe-strict"}`）。
 - 影響偵測、驗證、報告與 AI 校對的判定與分類；**`apply`、`check` 不受影響**。
-- `moe-strict` 要教育部資料（[g2pW 模型下載 › 教育部讀音資料](/install/g2pw#moe)）；沒有時明確失敗（exit 3），不會悄悄退回 `common`。
+- `moe-strict` 要教育部資料（[教育部辭典下載](/install/moe)：一行指令 `moe download` 或讀音校正的按鈕）；沒有時明確失敗（exit 3），不會悄悄退回 `common`。

@@ -18,6 +18,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.normpath(os.path.join(HERE, "..", "..", ".."))
 SKILL = os.path.join(ROOT, "TTS-Polyphone-Skill", "tts-polyphone-v1.1.0")
 RESULTS = []
+ALIGN = []   # 1.2.2 起 C 預設「每條字幕起點不動」：這支測的是段對齊（1.1.0～1.2.1 的行為），skill 有 --align 時明確加 --align segment
 FMTS = ("srt", "vtt", "ass", "ssa", "sbv", "lrc")
 
 
@@ -164,7 +165,7 @@ def offline(P, C, fx, tmp):
     cbefore = sorted(glob.glob(os.path.join(cache, "*"))) if os.path.isdir(cache) else []
     fixed = os.path.join(fx, "fixed")
     fbefore = sorted(os.listdir(fixed)) if os.path.isdir(fixed) else []
-    rc, out, err = P("media", "fix", os.path.join(fx, "fx-base.mp4"), "--mode", "c", "--dry-run")
+    rc, out, err = P("media", "fix", os.path.join(fx, "fx-base.mp4"), "--mode", "c", *ALIGN, "--dry-run")
     pv = os.path.join(d, "fx-base.fix-preview.md")
     md = open(pv, encoding="utf-8").read() if os.path.isfile(pv) else ""
     ok = rc == 0 and "沒有合成、沒有連網" in out and "| 段 |" in md and "要送出的字數" in md
@@ -261,7 +262,7 @@ def online(P, C, fx, tmp, model, truth):
         [(r["pos"], r["src"], r["dst"], r["source"]) for r in vrows])
     # 〔C（HsiaoChen +0%）〕C（edge-tts、比對到的 HsiaoChen +0%）
     o = os.path.join(tmp, "c-base")
-    rc, out, err = P("media", "fix", path("fx-base"), "--mode", "c", "--out", o)
+    rc, out, err = P("media", "fix", path("fx-base"), "--mode", "c", *ALIGN, "--out", o)
     print("  " + out.strip().splitlines()[0][:300] if out.strip() else "  " + err[-300:])
     prod = os.path.join(o, "fx-base.mp4")
     ok = rc == 0 and os.path.isfile(prod)
@@ -281,10 +282,10 @@ def online(P, C, fx, tmp, model, truth):
     # 〔時間排法（變體 e）〕變體 (e)
     ve = ["--voice", "zh-TW-HsiaoChenNeural", "--rate", "+0%"]
     o = os.path.join(tmp, "c-e-noext")
-    rc, out, _ = P("media", "fix", path("fx-e"), "--mode", "c", "--no-extend", "--out", o, *ve)
+    rc, out, _ = P("media", "fix", path("fx-e"), "--mode", "c", *ALIGN, "--no-extend", "--out", o, *ve)
     rec("時間排法（變體 e）：--no-extend：列出放不下的段、exit 1、沒有產出", rc == 1 and "放不下" in out and "第 2 段" in out and not (os.path.isdir(o) and os.listdir(o)), out[:200])
     o = os.path.join(tmp, "c-e")
-    rc, out, err = P("media", "fix", path("fx-e"), "--mode", "c", "--out", o, *ve)
+    rc, out, err = P("media", "fix", path("fx-e"), "--mode", "c", *ALIGN, "--out", o, *ve)
     print("  " + (out.strip().splitlines() or [err[-300:]])[0][:300])
     prod = os.path.join(o, "fx-e.mp4")
     if rc == 0 and os.path.isfile(prod):
@@ -304,7 +305,7 @@ def online(P, C, fx, tmp, model, truth):
         rec("時間排法（變體 e）：變體 (e) C", False, (out + err)[-300:])
     # 〔換聲音與只有音檔〕換聲音（HsiaoYu）、只有音檔
     o = os.path.join(tmp, "c-yu")
-    rc, out, err = P("media", "fix", path("fx-base"), "--mode", "c", "--voice", "zh-TW-HsiaoYuNeural", "--rate", "+0%", "--out", o)
+    rc, out, err = P("media", "fix", path("fx-base"), "--mode", "c", *ALIGN, "--voice", "zh-TW-HsiaoYuNeural", "--rate", "+0%", "--out", o)
     print("  " + (out.strip().splitlines() or [err[-300:]])[0][:300])
     prod = os.path.join(o, "fx-base.mp4")
     if rc == 0 and os.path.isfile(prod):
@@ -326,7 +327,7 @@ def online(P, C, fx, tmp, model, truth):
     else:
         rec("換聲音與只有音檔：HsiaoYu C", False, (out + err)[-300:])
     o = os.path.join(tmp, "c-audio")
-    rc, out, err = P("media", "fix", path("fx-audio"), "--mode", "c", "--out", o)
+    rc, out, err = P("media", "fix", path("fx-audio"), "--mode", "c", *ALIGN, "--out", o)
     print("  " + (out.strip().splitlines() or [err[-300:]])[0][:300])
     prod = os.path.join(o, "fx-audio.m4a")
     if rc == 0 and os.path.isfile(prod):
@@ -345,22 +346,22 @@ def online(P, C, fx, tmp, model, truth):
     open(lex, "w", encoding="utf-8").write(C.LEX_HEADER + "\n")
     cache = os.path.join(tmp, "ac6-cache")
     o = os.path.join(tmp, "c-ac6")
-    rc1, out1, err1 = P("--lexicon", lex, "media", "fix", path("fx-base"), "--mode", "c", "--cache", cache, "--out", o)
+    rc1, out1, err1 = P("--lexicon", lex, "media", "fix", path("fx-base"), "--mode", "c", *ALIGN, "--cache", cache, "--out", o)
     s1 = [r["synth"] for r in segs_of(o, "fx-base")] if rc1 == 0 else []
     open(lex, "a", encoding="utf-8").write("檔案\t擋案\tㄉㄤˇ ㄢˋ\t-\t*\tconfirmed-wrong\t測試\t-\n")  # 只出現在第 2 段
-    rc2, out2, err2 = P("--lexicon", lex, "media", "fix", path("fx-base"), "--mode", "c", "--cache", cache, "--out", o)
+    rc2, out2, err2 = P("--lexicon", lex, "media", "fix", path("fx-base"), "--mode", "c", *ALIGN, "--cache", cache, "--out", o)
     s2 = [r["synth"] for r in segs_of(o, "fx-base-2")] if rc2 == 0 else []
     rec("只重產有變的段：第一次（空快取）每段都新合成；改詞表（「檔案」只在第 2 段）後重跑：第 1 段用快取、第 2 段重新合成，並提示詞表改過",
         s1 == ["new", "new"] and s2 == ["cache", "new"] and "NOTE 詞表" in out2 and "新合成 1、快取 1" in out2,
         "第一次 %s、第二次 %s；%s" % (s1, s2, (out2 + err2)[:160]))
     # 〔背景聲〕背景聲
     o = os.path.join(tmp, "c-bg")
-    rc, out, err = P("media", "fix", path("fx-bg"), "--mode", "c", "--out", o)
+    rc, out, err = P("media", "fix", path("fx-bg"), "--mode", "c", *ALIGN, "--out", o)
     rep = open(os.path.join(o, "fx-bg.fix-report.md"), encoding="utf-8").read() if rc in (0, 1) and os.path.isfile(os.path.join(o, "fx-bg.fix-report.md")) else ""
     rec("背景聲：背景聲素材（變體 c）：提示原片音樂會被換掉、建議 --narration-only（終端機與報告）", "有背景聲" in err and "--narration-only" in err and "背景聲" in rep,
         err[-200:])
     o = os.path.join(tmp, "c-bg-narr")
-    rc, out, err = P("media", "fix", path("fx-bg"), "--mode", "c", "--narration-only", "--out", o)
+    rc, out, err = P("media", "fix", path("fx-bg"), "--mode", "c", *ALIGN, "--narration-only", "--out", o)
     files = sorted(os.listdir(o)) if os.path.isdir(o) else []
     nw = os.path.join(o, "fx-bg.narration.wav")
     rec("背景聲：--narration-only：只輸出旁白音軌（wav）＋字幕與修正稿，沒有影片", rc in (0, 1) and os.path.isfile(nw) and not [f for f in files if f.endswith(".mp4")]
@@ -417,6 +418,8 @@ def main():
     home = os.path.join(tmp, "home")
     os.environ["TTS_POLYPHONE_HOME"] = home
     P = Runner(os.path.abspath(a.skill), home)
+    if "--align" in open(os.path.join(os.path.abspath(a.skill), "scripts", "polyphone.py"), encoding="utf-8").read():
+        ALIGN[:] = ["--align", "segment"]
     C = load_core(os.path.abspath(a.skill))
     C.REFS, C.RISK = C.load_refs(C.DEFAULT_REFS), C.load_risk(C.DEFAULT_RISK)
     offline(P, C, fx, tmp)

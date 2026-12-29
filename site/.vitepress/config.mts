@@ -138,6 +138,7 @@ const sidebar: DefaultTheme.Sidebar = {
         { text: '安裝 skill', link: '/install/' },
         { text: '讀音校正工具', link: '/install/proofread' },
         { text: 'g2pW 模型下載', link: '/install/g2pw' },
+        { text: '教育部辭典下載', link: '/install/moe' },
         { text: 'Azure 設定', link: '/install/azure' },
         { text: '升級與移除', link: '/install/upgrade' }
       ]

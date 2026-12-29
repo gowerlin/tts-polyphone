@@ -20,7 +20,7 @@ tts-polyphone 是給 Claude Code 與 Codex 用的 skill。**一般用法是直�
 | 原檔 | 原文稿不改 | 原影片、原字幕不改；輸出只新增到 `fixed/` |
 | 說明 | [文稿配音](/usage/script) | [只有影片＋字幕](/usage/existing-media) |
 
-兩種情境找出的「要人確認」的地方，都可以用[讀音校正工具](/usage/proofread)在瀏覽器裡逐處確認，再寫進詞表。
+兩種情境找出的「要人確認」的地方，都可以用[讀音校正工具](/usage/proofread)在瀏覽器裡逐處確認：影片的輸出直接套用確認的讀音，也可以寫進詞表讓之後都唸對。讀音校正是瀏覽器工具，不需要 AI；跟 AI 說話是在 Claude Code 或 Codex 裡用 skill。
 
 ## 怎麼跟 AI 說
 

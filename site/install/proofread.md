@@ -7,7 +7,7 @@ description: 讀音校正（tts-polyphone 的附屬工具）的需求、Windows 
 
 **這頁幫你做到**：裝好讀音校正，之後對工作資料夾按右鍵（Windows）或拖到 `.app`（macOS）就能開。
 
-讀音校正**不是 skill**：它是在你的電腦上執行的小工具，用電腦上的 Python 3 開一個只有本機能連的服務，以預設瀏覽器開啟，再找已安裝的 tts-polyphone 來用。用法見[讀音校正工具怎麼用](/usage/proofread)。
+讀音校正**不是 skill**：它是在你的電腦上執行的小工具，用電腦上的 Python 3 開一個只有本機能連的服務，以預設瀏覽器開啟，再找已安裝的 tts-polyphone 來用（直接執行 skill 的腳本）。**它不需要、也不呼叫任何 AI**，沒有 AI 的設定；「Claude Code、Codex 都能用」指的是 tts-polyphone skill。用法見[讀音校正工具怎麼用](/usage/proofread)。
 
 <ReleaseDownload product="proofread" />
 
@@ -15,7 +15,7 @@ description: 讀音校正（tts-polyphone 的附屬工具）的需求、Windows 
 
 | 項目 | 說明 |
 |---|---|
-| tts-polyphone | **<TpVersion product="proofread-min-skill" /> 以上**，裝在 Claude Code 或 Codex（[安裝 skill](/install/)）。下載 g2pW 模型要 1.1.1、設定 Azure 與 Azure 的整支重配音要 1.2.0、單句重合成的配速要 1.2.1 |
+| tts-polyphone | **<TpVersion product="proofread-min-skill" /> 以上**，裝在 Claude Code 或 Codex（[安裝 skill](/install/)）。**全部功能要 <TpVersion />**；各功能要的最低版本見下面〈版本相容〉 |
 | Python | 3.9 以上（只用標準函式庫，不多裝任何套件） |
 | 作業系統 | Windows 10／11；macOS（`.app` 尚未在真機實測，見〈已知限制〉） |
 | 瀏覽器 | 預設瀏覽器（Chrome、Edge、Safari、Firefox 的近期版本） |
@@ -42,17 +42,22 @@ powershell -NoProfile -ExecutionPolicy Bypass -File "<解開的資料夾>\instal
 
 - Claude Code 與 Codex 兩邊都裝了 skill 時，用 Claude Code 那一份；要指定時加 `-Skill <skill 資料夾>`（macOS：`install.sh --skill <資料夾>`），或設環境變數 `TTS_POLYPHONE_SKILL`。
 - tts-polyphone 升級後**不必重裝**讀音校正：每次開啟都會重新檢查相容性。skill 搬到別的位置時才要重新執行安裝程式。
+- 已經裝了舊版：先存檔、關掉讀音校正的分頁，再執行新版的安裝程式（[升級與移除](/install/upgrade)）。
 
-## 版本相容
+## 版本相容 {#compat}
 
 | 組合 | 結果 |
 |---|---|
-| tts-polyphone 1.2.1＋讀音校正 1.2.1 | ✅ 全部功能（配速、「參考音合成失敗」標示） |
-| tts-polyphone 1.2.0＋讀音校正 1.2.1 | ✅ 照常可用；單句重合成照 1.2.0 送一次（沒有配速） |
-| tts-polyphone 1.1.x＋讀音校正 1.2.1 | ✅ 照常可用；只有「Azure…」設定與 Azure 的整支重配音灰掉，並寫「要先把 tts-polyphone skill 更新到 1.2.0」 |
-| tts-polyphone 1.2.1＋讀音校正 1.2.0 | ✅ 照常可用；合成不到參考音的地方顯示為「原片只供試聽（L3）」，原因寫「參考音合成失敗」 |
-| tts-polyphone 1.0.0＋讀音校正 1.2.1 | ❌ 安裝程式與每次開啟都會拒絕，提示先把 tts-polyphone 更新 |
-| `set-azure-key` 先前存的金鑰、舊版做的工作資料夾與進度 | ✅ 照舊能用；金鑰顯示「已設定（來源：DPAPI）」 |
+| tts-polyphone 1.2.8＋讀音校正 1.2.9 | ✅ **全部功能** |
+| tts-polyphone 1.2.6～1.2.7＋讀音校正 1.2.9 | ✅ 照常可用；C 的預覽沒有〈沒有漢字的條目〉方塊（那幾條照舊不配音） |
+| tts-polyphone 1.2.3～1.2.5＋讀音校正 1.2.9 | ✅ 照常可用；另外「下載教育部辭典…」「已經自己下載了…」灰掉並寫「要 tts-polyphone 1.2.6」 |
+| tts-polyphone 1.2.2＋讀音校正 1.2.9 | ✅ 照常可用；另外輸出照詞表（確認的讀音要先「匯入詞表…」），輸出對話框寫「要 tts-polyphone 1.2.3」 |
+| tts-polyphone 1.2.1 以前＋讀音校正 1.2.9 | ✅ 照常可用；另外 C 照舊是段對齊，「每條字幕起點不動」與「量測語速」不顯示（1.2.0 以前另外沒有配速；1.1.x 另外「Azure…」灰掉） |
+| tts-polyphone 1.2.8＋讀音校正 1.2.8 以前 | ✅ 照常可用；沒有漢字的條目照樣配音，但預覽只在收合的「完整預覽文字」裡列出 |
+| tts-polyphone 1.0.0＋讀音校正 1.2.9 | ❌ 安裝程式與每次開啟都會拒絕，提示先把 tts-polyphone 更新 |
+| `set-azure-key` 先前存的金鑰、舊版做的工作資料夾與進度、`config.json` | ✅ 照舊能用（格式不變，影片不必重新匯入）；金鑰顯示「已設定（來源：DPAPI）」 |
+
+各版加了什麼見[更版紀錄](/releases#proofread-1-2-9)。
 
 升級、退回與移除見[升級與移除](/install/upgrade)。
 

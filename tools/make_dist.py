@@ -13,7 +13,7 @@
 
 - skill：`tts-polyphone-v<版號>.zip`，根目錄 `tts-polyphone/`（解開後就是 skill 目錄）；內容是版本目錄的固定清單
   （不含 `tests/`、`__pycache__`；`TTS-Polyphone-Skill/README.md` 不在版本目錄裡，也不進 zip）。
-- 工具：`tts-polyphone-proofread-v<版號>-installer.zip`，根目錄 `tts-polyphone-proofread-v<版號>/`；內容固定 16 檔（1.0.0～1.2.1 相同）
+- 工具：`tts-polyphone-proofread-v<版號>-installer.zip`，根目錄 `tts-polyphone-proofread-v<版號>/`；內容固定 16 檔（1.0.0～1.2.9 相同）
   （不含 `tests/`、`.gitattributes`、`__pycache__`）。
 - 兩個 zip 各有 `<zip 檔名>.sha256`（`<hex>  <檔名>`）。
 
@@ -36,7 +36,7 @@
 
 新版本：版號一律從版本目錄讀；版本目錄的檔案增減時，改下方的檔案清單（清單就是「預期的內容」）。清單依版號挑：
 skill 1.0.0 是 28 檔（SKILL_FILES_100），1.1.0 起 30 檔（SKILL_FILES，多 `scripts/media.py`、`references/existing-media.md`；1.1.1 的 `model` 子指令在 `scripts/polyphone.py` 裡，檔案清單同 1.1.0），
-1.2.0 起 32 檔（SKILL_FILES_120，多 `scripts/azure_tts.py`、`LICENSE`；1.2.1 的配速層在 `scripts/polyphone.py` 裡，檔案清單同 1.2.0），所以 `--skill-dir tts-polyphone-v1.0.0` 照樣能重產 1.0.0 的 zip。
+1.2.0 起 32 檔（SKILL_FILES_120，多 `scripts/azure_tts.py`、`LICENSE`；1.2.1 的配速層、1.2.2 的每條字幕起點不動與語速量測、1.2.3 的 `--confirmed`、1.2.4 的切片與尾字檢查、1.2.5 的 Azure 句中切點與併片退路、1.2.6 的 `moe download`／`moe status`、1.2.7 的句中逗號、尾字檢查與 Azure 字界估計、1.2.8 的沒有漢字的條目與條目起點在 `scripts/polyphone.py`／`media.py` 裡，檔案清單同 1.2.0），所以 `--skill-dir tts-polyphone-v1.0.0` 照樣能重產 1.0.0 的 zip。
 """
 
 from __future__ import annotations
@@ -73,9 +73,9 @@ SKILL_FILES_100 = (
 )
 # 1.1.0 起（30 檔）：只有現成影片＋字幕時的 media 子指令與說明（1.1.1 相同）
 SKILL_FILES = SKILL_FILES_100 + ("scripts/media.py", "references/existing-media.md")
-# 1.2.0 起（32 檔；1.2.1 相同）：Azure 的金鑰儲存、連線檢查、REST 合成（scripts/azure_tts.py）與授權（LICENSE，MIT）
+# 1.2.0 起（32 檔；1.2.1～1.2.8 相同）：Azure 的金鑰儲存、連線檢查、REST 合成（scripts/azure_tts.py）與授權（LICENSE，MIT）
 SKILL_FILES_120 = SKILL_FILES + ("scripts/azure_tts.py", "LICENSE")
-# 工具安裝包的內容（16 檔；1.0.0～1.2.1 相同）
+# 工具安裝包的內容（16 檔；1.0.0～1.2.9 相同；1.2.6 的診斷記錄、1.2.7 的背景工作推送、1.2.8 的教育部辭典、1.2.9 的沒有漢字的條目都寫在 ttsproof_server.py／ttsproof_skill.py／app.js 裡）
 TOOL_FILES = (
     "README.md", "LICENSE",
     "install.cmd", "install.command", "install.ps1", "install.sh",

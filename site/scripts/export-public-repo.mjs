@@ -93,11 +93,17 @@ const EXPECTED = [
   [TOOL_PREFIX + '{PROOF}/.gitattributes', '讀音校正（.cmd 的 CRLF）'],
   [TOOL_PREFIX + '{PROOF}/payload/app/ttsproof_server.py', '讀音校正（服務）'],
   [TOOL_PREFIX + '{PROOF}/tests/test_units.py', '讀音校正（測試）'],
+  [TOOL_PREFIX + '{PROOF}/tests/moe_check.mjs', '讀音校正（教育部辭典的瀏覽器測試，1.2.8）'],
+  [TOOL_PREFIX + '{PROOF}/tests/nonhan_check.mjs', '讀音校正（沒有漢字的條目的瀏覽器測試，1.2.9）'],
   ['tools/make_dist.py', '打包工具'],
   ['tests/test_core.py', 'skill 測試（核心）'],
+  ['tests/test_moe.py', 'skill 測試（教育部辭典下載，本機假網站）'],
   ['tests/azure/test_azure.py', 'skill 測試（Azure 假伺服器）'],
+  ['tests/media/test_media_nonhan.py', 'skill 測試（沒有漢字的條目）'],
+  ['tests/media/make_nonhan_fixture.py', 'skill 測試素材（沒有漢字的條目）'],
   ['site/package.json', '網站'],
   ['site/index.md', '網站首頁'],
+  ['site/install/moe.md', '網站：教育部辭典下載'],
   ['site/.vitepress/tp-release.json', '網站版本資料'],
   ['site/public/images/proofread/main.png', '網站截圖']
 ]

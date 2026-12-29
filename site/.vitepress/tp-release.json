@@ -1,19 +1,19 @@
 {
-  "skillVersion": "1.2.1",
-  "skillTag": "skill-v1.2.1",
-  "skillReleasedAt": "2026-12-28",
-  "proofreadVersion": "1.2.1",
-  "proofreadTag": "proofread-v1.2.1",
+  "skillVersion": "1.2.8",
+  "skillTag": "skill-v1.2.8",
+  "skillReleasedAt": null,
+  "proofreadVersion": "1.2.9",
+  "proofreadTag": "proofread-v1.2.9",
   "proofreadMinSkill": "1.1.0",
-  "proofreadReleasedAt": "2026-12-28",
+  "proofreadReleasedAt": null,
   "assets": {
     "skill": [
-      { "name": "tts-polyphone-v1.2.1.zip", "size": 232612, "sha256": "9c765dec3c6f0c2e05e5693d669d6b5f84f5195ef95f2a9f06d5d6c4428c8b1b" },
-      { "name": "tts-polyphone-v1.2.1.zip.sha256", "size": 91, "sha256": "d7239afbd0639fbb6fdf96fbb7c289cec18805fac83357685eced3f171eae0ed" }
+      { "name": "tts-polyphone-v1.2.8.zip", "size": 313500, "sha256": "d64efd4e88090b84d53055bc5b06cc3d9ba42dfffdeafd6e938e90228e0e1130" },
+      { "name": "tts-polyphone-v1.2.8.zip.sha256", "size": 91, "sha256": "49e8af928424546df25cb0caff0eaee11364672ddde7101d649f2d03841430eb" }
     ],
     "proofread": [
-      { "name": "tts-polyphone-proofread-v1.2.1-installer.zip", "size": 112671, "sha256": "ab7105b8ec40ee3096e0f20a090455506af569b539b0dd306d1a239827c156a1" },
-      { "name": "tts-polyphone-proofread-v1.2.1-installer.zip.sha256", "size": 111, "sha256": "5cc3aa3c73ee9a18a76585acb71e09b49afd5860850a46b20c133a8b311d0574" }
+      { "name": "tts-polyphone-proofread-v1.2.9-installer.zip", "size": 177427, "sha256": "75e37aec647722d46b9447771dfa9de644dbdf7c4ec0f003b020e77914d02ed4" },
+      { "name": "tts-polyphone-proofread-v1.2.9-installer.zip.sha256", "size": 111, "sha256": "bf4f5be791e8d046b2b88a7db8cee0e631e7fb44b83325545db704ea0b8216a7" }
     ]
   }
 }

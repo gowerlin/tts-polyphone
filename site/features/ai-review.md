@@ -1,6 +1,6 @@
 ---
 title: AI 讀音校對
-description: 由執行 skill 的 AI（Claude Code、Codex）逐處判斷讀音、腳本把關；腳本不呼叫任何 LLM、不需要金鑰。標註檔、對照規則、套用方式與限制。
+description: 由執行 skill 的 AI（Claude Code、Codex）在對話裡逐處判斷讀音、腳本把關；腳本與讀音校正工具都不呼叫任何 LLM、不需要金鑰。標註檔、對照規則、套用方式與限制。
 ---
 
 # AI 讀音校對
@@ -8,6 +8,7 @@ description: 由執行 skill 的 AI（Claude Code、Codex）逐處判斷讀音�
 **這頁幫你做到**：讓執行 skill 的 AI 逐處判斷詞表沒涵蓋的讀音，再由腳本把關、列出要你聽的地方。
 
 - **誰判斷**：執行 skill 的 AI 本身（Claude Code、Codex）。**腳本不呼叫任何 LLM、不需要金鑰**；AI 讀稿件、填標註檔，腳本負責檢查格式與對照。
+- **在哪裡做**：在 Claude Code 或 Codex 的對話裡（tts-polyphone skill 裝在 skills 資料夾）。首頁說的「Claude Code、Codex 都能用」指的就是 skill。**讀音校正工具不做 AI 校對**：它不需要、也不呼叫任何 AI，只讀 AI 在這裡填好的標註檔。
 - **原文稿與字幕都不改**：標註檔 `<稿>.readings.tsv` 是另外產生的。
 - **什麼時候值得做**：新稿件、詞表沒涵蓋的領域（專有名詞多）；選 Azure 時建議做。
 
@@ -47,4 +48,4 @@ $P apply --readings 稿.readings.tsv 稿.txt 稿.tts.txt                 # edge-
 
 - **AI 也會判錯**：一定要對照與試聽，不要直接相信標註檔。
 - 校對結果**不自動寫入詞表**：確認後才用 `learn` 記錄（[詞表與讀音標準](/features/lexicon#add)）。
-- 讀音校正工具會列出 AI 信心低、意見不同、與詞表衝突的位置，可以在瀏覽器裡逐處確認（[讀音校正工具](/usage/proofread)）。
+- 讀音校正工具會列出 AI 信心低、意見不同、與詞表衝突的位置，可以在瀏覽器裡逐處確認（[讀音校正工具](/usage/proofread)）。明細的「AI 建議」只來自工作資料夾裡的 `<稿>.readings.tsv`；只有影片＋字幕、用「匯入並檢查」開的資料夾沒有這一步，所以顯示「—」。

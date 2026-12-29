@@ -29,7 +29,7 @@ description: tts-polyphone 的功能一覽：找出會唸錯的破音字、同�
 | 匯入 | 字幕當原稿，抽出音軌、校正句子時間，原檔不動 |
 | 檢查原片讀音 | 比對到原 edge-tts 聲音就自動檢查（L1），比對不到只出試聽清單附影片片段（L3） |
 | A 修正稿 | 替換稿或 SSML＋照字幕條目的對照表，交回原流程重產 |
-| C 整支重配音 | 依段合成、自驗、對齊畫面，產生新影片與新字幕；1.2.0 起也能用 Azure |
+| C 整支重配音 | 依段合成、自驗，每條字幕起點不動（字幕沿用原檔、影片不延長）、量測語速，產生新影片；沒有漢字的條目也配音；edge-tts 或 Azure |
 
 說明見[只有影片＋字幕](/usage/existing-media)。
 
@@ -44,10 +44,10 @@ description: tts-polyphone 的功能一覽：找出會唸錯的破音字、同�
 
 ## 讀音校正（附屬工具）
 
-在瀏覽器裡逐處確認讀音、單句重合成再聽、自動存檔與接續、把確認的讀音寫進詞表；只有影片＋字幕的資料夾也能開，並可以在網頁裡設定 Azure 金鑰。見[讀音校正工具怎麼用](/usage/proofread)。
+在瀏覽器裡逐處確認讀音、單句重合成再聽、自動存檔與接續；影片的輸出直接套用確認的讀音，也可以把確認的讀音寫進詞表；只有影片＋字幕的資料夾也能開，可以在網頁裡設定 Azure 金鑰、下載教育部辭典。讀音校正不需要、也不呼叫任何 AI（AI 讀音校對在 Claude Code 或 Codex 的對話裡做）。見[讀音校正工具怎麼用](/usage/proofread)。
 
 ## 需要什麼才能用
 
-- **核心**（`apply`、`restore-subs`、`check`、`subs`、`review`、`learn`、`lexicon`、`model`、`azure`）只用 Python 標準函式庫。
+- **核心**（`apply`、`restore-subs`、`check`、`subs`、`review`、`learn`、`lexicon`、`model`、`azure`、`moe download`／`moe status`）只用 Python 標準函式庫（教育部辭典建索引時另由 `uv` 臨時下載 openpyxl）。
 - **偵測與驗證**（`detect`、`verify`）與影片功能要臨時套件（g2pW、edge-tts、librosa…，由 `uv` 臨時下載）與 ffmpeg。
-- g2pW 模型與教育部辭典資料**不在 skill 裡**：模型由你的電腦從作者發布的位置下載；教育部資料要自己下載，只在本機查詢。
+- g2pW 模型與教育部辭典資料**不在 skill 裡**：模型由你的電腦從作者發布的位置下載；教育部資料由你的電腦從教育部網站下載（一行指令或讀音校正的按鈕，見[教育部辭典下載](/install/moe)），只在本機查詢。

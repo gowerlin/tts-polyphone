@@ -31,6 +31,7 @@ tts-polyphone/
 python -X utf8 -I -B tests/test_core.py --skill <版本目錄> --tmp <暫存>                  # 核心單元測試（標準函式庫）
 python -X utf8 -I -B tests/test_subs.py --skill <版本目錄> --tmp <暫存>                  # 6 種字幕的讀寫（原樣寫回逐位元組相同）
 python -X utf8 -I -B tests/test_model.py --skill <版本目錄> --tmp <暫存>                 # model download／check（本機 HTTP 伺服器，不連外網）
+python -X utf8 -I -B tests/test_moe.py --skill <版本目錄> --tmp <暫存>                   # moe download／status（本機的假教育部網站，不連外網；建索引那幾項要 uv）
 python -X utf8 -I -B tests/test_pace.py --skill <版本目錄>                              # edge-tts 配速層（假 edge_tts，不連網）
 python -X utf8 -I -B tests/azure/test_azure.py --skill <版本目錄> --tmp <暫存>           # Azure 金鑰三平台、連線檢查、重試（假伺服器＋假金鑰）
 python -X utf8 -I -B tests/azure/test_azure_pace.py --skill <版本目錄>                  # Azure 配速（假伺服器）
@@ -48,7 +49,8 @@ pwsh -NoProfile -File tests/test-azure-keys.ps1 -Skill <版本目錄> -Tmp <暫�
   python -X utf8 -I -B tests/media/test_media_fix.py --skill <版本目錄> --fixture <素材> --tmp <暫存>
   ```
 
-- 讀音校正的測試在它的版本目錄 `tests/`（`test_units.py`、`test_server.py`、`test-install.ps1`、`test-install.sh`、`browser_check.mjs`），用法寫在讀音校正的 `README.md` 與各測試檔開頭。
+- C（每條字幕起點不動）的各項測試各有自己的素材產生器（`tests/media/make_*_fixture.py`）與測試（`test_media_cue.py` 量測語速與每條起點、`test_media_confirmed.py` 確認的讀音、`test_media_tail.py` 尾字檢查、`test_media_span.py`／`test_media_azest.py` Azure 字界、`test_media_valley.py` 能量谷與併片、`test_media_snap.py` 條目起點、`test_media_nonhan.py` 沒有漢字的條目、`test_media_pace.py` 配速），用法寫在各檔開頭。其中有些會連 edge-tts 合成（各檔開頭寫明；有的要加 `--net` 才連網）；Azure 一律用假伺服器。
+- 讀音校正的測試在它的版本目錄 `tests/`（`test_units.py`、`test_server.py`、`test_confirmed.py`、`test-install.ps1`、`test-install.sh`，以及瀏覽器測試 `browser_check.mjs`、`alive_check.mjs`、`range_check.mjs`、`confirm_check.mjs`、`upgrade_check.mjs`、`moe_check.mjs`、`nonhan_check.mjs`），用法寫在讀音校正的 `README.md` 與各測試檔開頭。瀏覽器測試要 Playwright 與本機的 Chrome。
 - `tests/media/subs/case.*` 是手寫的邊界字幕（6 種格式，內容故意寫成替換字），給字幕格式層的測試用。
 
 ### 測試素材 {#test-media}

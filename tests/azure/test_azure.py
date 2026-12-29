@@ -386,6 +386,14 @@ def media_c(skill, tmp, fx):
         rows = [ln for ln in open(vt, encoding="utf-8").read().splitlines()[1:] if ln]
         rec("C 自驗：verify.tsv 寫進 fix/report（讀音校正的確認清單從這裡讀）、引擎 azure、記錄請求數", rows and vm["engine"] == "azure"
             and vm["media_fix"]["azure"]["requests"] > 0 and vm["media_fix"]["uncalibrated"] is True, "%d 處" % len(rows))
+        if os.path.isfile(os.path.join(fixed, "fx-base.fix-timing.tsv")):
+            # 1.2.2：每條字幕起點不動（預設）——量測語速的樣本用 +0%（不帶 prosody）、段落帶量到的 <prosody rate>；字幕沿用原檔
+            rj = json.load(open(os.path.join(dest, ".tts-polyphone", "media", "fx-base", "fx-base.rate.json"), encoding="utf-8"))
+            tag = '<prosody rate="%s">' % rj["rate"]
+            segs_ssml = [e.get("ssml") or "" for e in srv.synth_requests() if e["result"] == 200 and "<!--" not in (e.get("ssml") or "")]
+            rec("C（1.2.2 cue 對齊）：自動量測語速（Azure、+0%% 的樣本）→ %s；段落 SSML 帶 %s；新字幕＝原字幕（逐位元組）" % (rj["rate"], tag),
+                rj["engine"] == "azure" and rj["sent"]["requests"] > 0 and (rj["rate"] == "+0%" or any(tag in x for x in segs_ssml))
+                and sha(os.path.join(fixed, "fx-base.srt")) == orig["fx-base.srt"], "量測送 %d 次" % rj["sent"]["requests"])
         rec("C：送出的每個請求都是合法 SSML（假伺服器驗過）、有 sapi phoneme、User-Agent tts-polyphone、金鑰正確",
             all(e["key_ok"] and e["ua"] == "tts-polyphone" for e in srv.synth_requests() if e["result"] == 200)
             and not [e for e in srv.log if e.get("error")] and any('alphabet="sapi"' in (e.get("ssml") or "") for e in srv.synth_requests()))

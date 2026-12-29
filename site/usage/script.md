@@ -84,6 +84,7 @@ python -X utf8 -I -B $S/scripts/polyphone.py --workdir $W report                
 ```
 
 - 臨時套件第一次執行時由 `uv` 下載；指令與更多選項在 skill 的 `references/workflow.md`。
+- 讀音標準用 `moe-strict` 時，`detect` 要教育部索引：`$P moe download`（預覽）→ `$P moe download --yes`（下載並建索引）→ `$P moe status`（看 detect 會用哪一份）。見[教育部辭典下載](/install/moe)。
 - `report` 寫在 `<工作目錄>/report/`：每份稿件的報告、總表、試聽音檔，以及機器可讀的詞表建議 `suggestions.tsv`（**不自動寫入**詞表）。
 - `verify` 怎麼判斷唸對，見[怎麼確認唸對](/features/verify)。
 
@@ -110,4 +111,4 @@ $P learn add --src 量好 --dst 良好 --reading "ㄌㄧㄤˊ ㄏㄠˇ" --engine
 | 0 | 正常 |
 | 1 | 原文已含替換字、字幕還原後仍含替換字、`check` 有命中、AI 標註檔不合格 |
 | 2 | 用法或資料錯（含找不到 ffmpeg、字幕不是 UTF-8 又沒給 `--encoding`、找不到 g2pW 模型） |
-| 3 | `moe-strict` 但沒有教育部資料 |
+| 3 | `moe-strict` 但沒有教育部資料 → `moe download --yes`（見[教育部辭典下載](/install/moe)） |

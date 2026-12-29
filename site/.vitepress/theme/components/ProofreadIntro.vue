@@ -7,6 +7,7 @@ import TpVersion from './TpVersion.vue'
 const points = [
   { icon: '🔊', text: '一處一處聽、一處一處決定' },
   { icon: '🔁', text: '選好讀音，單句重合成再聽' },
+  { icon: '🎬', text: '影片的輸出直接套用確認的讀音' },
   { icon: '📚', text: '確認的讀音寫進詞表' }
 ]
 </script>
@@ -15,7 +16,7 @@ const points = [
   <div class="tp-proofread">
     <div class="tp-proofread-text">
       <p>
-        tts-polyphone 找出來「要人確認」的讀音，用讀音校正在瀏覽器裡逐處確認：看句子與前後文、聽這一句和各讀音的參考音，選定讀音後可以單句重合成再聽；自動存檔、關掉再開接著做；最後把確認的讀音寫進詞表，下一次合成就唸對。只有影片＋字幕的資料夾也能開。在你的電腦上執行。
+        tts-polyphone 找出來「要人確認」的讀音，用讀音校正在瀏覽器裡逐處確認：看句子與前後文、聽這一句和各讀音的參考音，選定讀音後可以單句重合成再聽；自動存檔、關掉再開接著做；影片的輸出直接套用確認的讀音，也可以寫進詞表，下一次合成就唸對。只有影片＋字幕的資料夾也能開。在你的電腦上執行，不需要、也不呼叫任何 AI。
       </p>
       <ul class="tp-proofread-points">
         <li v-for="p in points" :key="p.text"><span aria-hidden="true">{{ p.icon }}</span>{{ p.text }}</li>

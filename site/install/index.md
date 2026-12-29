@@ -53,16 +53,17 @@ Get-FileHash .\tts-polyphone-v<版號>.zip -Algorithm SHA256
 
 ## 安裝不會動到的東西：共用區
 
-**共用區**是 tts-polyphone 在使用者層的資料夾：`~/.tts-polyphone/`（Windows `%USERPROFILE%\.tts-polyphone\`），放你的累積詞表、自訂詞彙表、Azure 金鑰與 g2pW 模型，Claude Code、Codex 與讀音校正共用。
+**共用區**是 tts-polyphone 在使用者層的資料夾：`~/.tts-polyphone/`（Windows `%USERPROFILE%\.tts-polyphone\`），放你的累積詞表、自訂詞彙表、Azure 金鑰、g2pW 模型（`models/`）與教育部辭典（`moe/`），Claude Code、Codex 與讀音校正共用。
 
 - 安裝、更新、重裝 skill 都**不寫入、不刪除**共用區。
 - skill 資料夾裡的 `data/` 是固定詞表，**會**隨版本更新被覆蓋：要改讀音，請改共用區的自訂詞彙表（見[詞表與讀音標準](/features/lexicon)）。
-- 只有你自己下載 g2pW 模型、設定或刪除 Azure 金鑰時，才會改共用區。
+- 只有你自己下載 g2pW 模型或教育部辭典、設定或刪除 Azure 金鑰時，才會改共用區。
 - 想換位置：設環境變數 `TTS_POLYPHONE_HOME`。共用區不能放在 skill 資料夾或 git repo 裡。
 
 ## 接下來
 
 - 要找出會唸錯的字並自動檢查：[下載 g2pW 模型](/install/g2pw)（約 562 MB，選用）
+- 要用 `moe-strict`（只認教育部讀音）：[下載教育部辭典](/install/moe)（約 37 MB，選用）
 - 要用 Azure：[Azure 設定](/install/azure)
 - 想在瀏覽器裡逐處確認讀音：[安裝讀音校正工具](/install/proofread)
 - 開始用：[使用方式](/usage/)

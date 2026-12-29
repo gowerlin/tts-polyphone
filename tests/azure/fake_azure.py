@@ -34,14 +34,14 @@ VOICES = [{"Name": "Microsoft Server Speech Text to Speech Voice (zh-TW, HsiaoCh
 _TONES = {}
 
 
-def tone(label, voice):
-    """一個音節的波形（0.2 秒、24 kHz、int16 list）：音色由 (聲音, 讀音) 的雜湊決定（固定）"""
-    k = (voice, label)
+def tone(label, voice, dur=0.2):
+    """一個音節的波形（預設 0.2 秒、24 kHz、int16 list）：音色由 (聲音, 讀音) 的雜湊決定（固定）"""
+    k = (voice, label, dur)
     if k not in _TONES:
-        h = int(hashlib.sha1(("%s|%s" % k).encode("utf-8")).hexdigest(), 16)
+        h = int(hashlib.sha1(("%s|%s" % k[:2]).encode("utf-8")).hexdigest(), 16)
         f0 = 110.0 + h % 90
         f1, f2 = 300.0 + (h >> 7) % 700, 1000.0 + (h >> 14) % 1600
-        n = int(0.2 * SR)
+        n = int(dur * SR)
         amps = []
         for m in range(1, 16):
             f = m * f0
@@ -55,8 +55,17 @@ def tone(label, voice):
     return _TONES[k]
 
 
+def break_sec(el):
+    """<break time="150ms"/>／"0.2s" → 秒；沒有 time → 0.3"""
+    t = (el.get("time") or "").strip()
+    m = re.match(r"^(\d+(?:\.\d+)?)(ms|s)$", t)
+    if not m:
+        return 0.3
+    return float(m.group(1)) / (1000.0 if m.group(2) == "ms" else 1.0)
+
+
 def tokens(el, defaults, out):
-    """SSML 元素 → [(種類, 標籤)]：('syl', 讀音或字)／('pause', 秒)"""
+    """SSML 元素 → [(種類, 標籤, 字)]：('syl', 讀音或字, 字)／('pause', 秒, 標點)／('break', 秒, '')"""
     def text(s, ph=None):
         syls = ph.split() if ph else []
         hz = [c for c in s if HAN.match(c)]
@@ -64,24 +73,24 @@ def tokens(el, defaults, out):
         for c in s:
             if HAN.match(c):
                 if syls and len(syls) == len(hz):
-                    out.append(("syl", syls[k])); k += 1
+                    out.append(("syl", syls[k], c)); k += 1
                 elif syls:
-                    out.append(("syl", "+".join(syls) + "#%d" % k)); k += 1
+                    out.append(("syl", "+".join(syls) + "#%d" % k, c)); k += 1
                 else:
-                    out.append(("syl", defaults.get(c, c)))
+                    out.append(("syl", defaults.get(c, c), c))
             elif c.isalnum():
-                out.append(("syl", c))
+                out.append(("syl", c, c))
             elif c in COMMA:
-                out.append(("pause", 0.25))
+                out.append(("pause", 0.25, c))
             elif c in STOP:
-                out.append(("pause", 0.45))
+                out.append(("pause", 0.45, c))
     if el.text and el.tag not in (NS + "phoneme",):
         text(el.text)
     for ch in el:
         if ch.tag == NS + "phoneme":
             text(ch.text or "", ch.get("ph"))
         elif ch.tag == NS + "break":
-            out.append(("pause", 0.3))
+            out.append(("break", break_sec(ch), ""))
         else:
             tokens(ch, defaults, out)
         if ch.tail:
@@ -89,8 +98,27 @@ def tokens(el, defaults, out):
     return out
 
 
-def render(ssml_bytes, defaults):
-    """→ (wav bytes, 錯誤)：SSML 不合法 → (None, 原因)"""
+def syl_dur(c, timing):
+    """timing["vary"]（1.2.5 測試）：每個字的長度依字的雜湊在 0.12～0.34 秒（固定）；否則 0.2 秒"""
+    if not timing.get("vary"):
+        return 0.2
+    h = int(hashlib.sha1(c.encode("utf-8")).hexdigest(), 16)
+    return round(0.12 + (h % 1000) / 1000.0 * 0.22, 4)
+
+
+def closure(c, timing):
+    """timing["closure"]：約 1/3 的字前面有 60～100 ms 的無聲（模擬塞音閉塞；固定）"""
+    if not timing.get("closure"):
+        return 0.0
+    h = int(hashlib.sha1(("c" + c).encode("utf-8")).hexdigest(), 16)
+    return 0.06 + (h % 40) / 1000.0 if h % 3 == 0 else 0.0
+
+
+def render(ssml_bytes, defaults, timing=None):
+    """→ (wav bytes, 錯誤)：SSML 不合法 → (None, 原因)。
+    timing（control["timing"]，1.2.5 測試用；沒給＝和以前逐位元組相同）：vary＝每個字的長度不同、gap＝字和字之間的無聲（預設 0.03 秒）、
+    closure＝部分字前面有塞音閉塞的無聲、pause_after＝{字串: 秒}（唸完這幾個字後停一下，模擬不在標點上的韻律停頓）、
+    truth＝list（每次合成 append 一份每個字的真值 [(字, 起, 迄)]，給測試比對切點）"""
     try:
         root = ET.fromstring(ssml_bytes.decode("utf-8"))
     except (ET.ParseError, UnicodeDecodeError) as e:
@@ -107,13 +135,34 @@ def render(ssml_bytes, defaults):
             return None, "phoneme 的 ph 要是注音音節：%r" % ph.get("ph")
     voice = vs[0].get("name")
     toks = tokens(vs[0], defaults, [])
+    tm = timing or {}
+    gap = float(tm.get("gap", 0.03))
+    pa = tm.get("pause_after") or {}
+    sc = float(tm.get("scale", 1.0))        # 整體放慢（>1）：模擬新聲音真的比原片慢很多
+    pr = vs[0].find(".//" + NS + "prosody")
+    if tm and pr is not None and re.match(r"^[+-]\d+%$", pr.get("rate") or ""):
+        sc /= 1 + int(pr.get("rate")[:-1]) / 100.0      # 有 timing 時照 <prosody rate> 變快變慢（音節與字間無聲；停頓不變）
+    if tm.get("ignore_break"):
+        toks = [t for t in toks if t[0] != "break"]     # 模擬 break 沒有效果
     pcm = [0] * int(0.1 * SR)
-    for kind, x in toks:
+    said, truth = "", []
+    for kind, x, c in toks:
         if kind == "syl":
-            pcm += tone(x, voice) + [0] * int(0.03 * SR)
+            if said:
+                pcm += [0] * int(closure(c, tm) * SR)
+            st = len(pcm) / SR
+            pcm += tone(x, voice, round(syl_dur(c, tm) * sc, 4)) if tm else tone(x, voice)
+            truth.append((c, round(st, 4), round(len(pcm) / SR, 4)))
+            pcm += [0] * int(gap * sc * SR)
+            said += c
+            for k, v in pa.items():
+                if said.endswith(k):
+                    pcm += [0] * int(float(v) * SR)
         else:
             pcm += [0] * int(x * SR)
     pcm += [0] * int(0.1 * SR)
+    if isinstance(tm.get("truth"), list):
+        tm["truth"].append(truth)
     b = io.BytesIO()
     with wave.open(b, "wb") as w:
         w.setnchannels(1); w.setsampwidth(2); w.setframerate(SR)
@@ -229,7 +278,7 @@ class FakeAzure:
                 if fmt != "riff-24khz-16bit-mono-pcm":
                     self.entry(result=400, error="format %s" % fmt)
                     return self.reply(400)
-                wav, err = render(body, c.get("defaults") or {})
+                wav, err = render(body, c.get("defaults") or {}, c.get("timing"))
                 if err:
                     self.entry(result=400, error=err, ssml=body.decode("utf-8", "replace"))
                     return self.reply(400, json.dumps({"error": err}, ensure_ascii=False).encode("utf-8"))

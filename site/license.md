@@ -19,10 +19,10 @@ tts-polyphone（skill）與讀音校正（附屬工具）以 **MIT License** 授
 |---|---|---|---|
 | [g2pW 模型](https://huggingface.co/YC-Chen/g2pW)（`G2PWModel-v2-onnx.zip`） | 找破音字（`detect`） | Apache-2.0 | 你的電腦從作者發布的位置下載（[g2pW 模型下載](/install/g2pw)）；tts-polyphone 不散布 |
 | [bert-base-chinese](https://huggingface.co/google-bert/bert-base-chinese) 的 tokenizer | g2pW 執行時用 | Apache-2.0 | 第一次 `detect` 時由 Hugging Face 快取自動下載 |
-| 教育部《重編國語辭典修訂本》《國語辭典簡編本》 | `moe-strict` 讀音標準、`detect` 的辭典比對（選用） | 創用 CC 姓名標示－禁止改作 3.0 臺灣（CC BY-ND 3.0 TW） | **沒有一鍵下載**：你自己從教育部「國語辭典公眾授權網」下載。只在你的電腦上查詢；原始資料與產生的索引**不得放進任何 repo、網站或發行檔** |
-| 教育部《國語一字多音審訂表》初稿 | 讀音參考（選用） | 公告頁面沒有載明授權條款 | 自己下載，只在本機查詢、不散布 |
+| 教育部《重編國語辭典修訂本》《國語辭典簡編本》 | `moe-strict` 讀音標準、`detect` 的辭典比對（選用） | 創用 CC 姓名標示－禁止改作 3.0 臺灣（CC BY-ND 3.0 TW） | **由你的電腦從教育部「國語辭典公眾授權網」下載**（`moe download` 或讀音校正的「教育部辭典…」，見[教育部辭典下載](/install/moe)），放在共用區 `moe/`；連同使用說明一起保留、照使用說明標示出處（含版本編號）。只在你的電腦上查詢；原始資料與產生的索引**不在 repo 與發行檔裡，也不得放進任何 repo、網站或發行檔** |
+| 教育部《國語一字多音審訂表》初稿 | 讀音參考（選用） | 公告頁面沒有載明授權條款 | **工具不代為下載**，只給 Internet Archive 保存檔的連結；要用的話自己下載，只在本機查詢、不散布 |
 
-詞表與報告寫的是查到的個別讀音，不是資料庫本身。
+詞表與報告寫的是查到的個別讀音，不是資料庫本身。出處寫法：中華民國教育部（Ministry of Education, R.O.C.）。《重編國語辭典修訂本》（版本編號：…）、《國語辭典簡編本》（版本編號：…）；版本編號以你下載的檔名為準。
 
 ## 臨時套件與工具（使用者另外取得）
 
@@ -33,8 +33,8 @@ tts-polyphone（skill）與讀音校正（附屬工具）以 **MIT License** 授
 | [ONNX Runtime](https://github.com/microsoft/onnxruntime) | 執行 g2pW 模型 | MIT |
 | [PyTorch](https://github.com/pytorch/pytorch) | g2pW 的相依套件 | BSD-3-Clause（含其他寬鬆授權的元件） |
 | [librosa](https://github.com/librosa/librosa) | 驗證時算聲學特徵 | ISC |
-| [openpyxl](https://pypi.org/project/openpyxl/) | 讀教育部的 Excel（`moe-build`，選用） | MIT |
-| [PyMuPDF](https://github.com/pymupdf/PyMuPDF) | 讀教育部的 PDF（`moe-build`，選用） | AGPL-3.0 或 Artifex 商業授權；只在你的電腦上暫用，tts-polyphone 不散布、不連結 |
+| [openpyxl](https://pypi.org/project/openpyxl/) | 讀教育部的 Excel（建教育部索引時由 `uv` 臨時安裝） | MIT |
+| [PyMuPDF](https://github.com/pymupdf/PyMuPDF) | 讀審訂表的 PDF（只在你自己放了審訂表時用） | AGPL-3.0 或 Artifex 商業授權；只在你的電腦上暫用，tts-polyphone 不散布、不連結 |
 | [FFmpeg](https://ffmpeg.org/) | 音訊與影片處理（另行安裝） | LGPL／GPL（依編譯選項） |
 | [uv](https://github.com/astral-sh/uv) | 下載與執行臨時套件（另行安裝） | Apache-2.0 或 MIT |
 
@@ -49,7 +49,7 @@ tts-polyphone（skill）與讀音校正（附屬工具）以 **MIT License** 授
 
 ## AI 服務
 
-AI 讀音校對由你自己執行的 Claude Code 或 Codex 判斷，tts-polyphone 的腳本**不呼叫任何 LLM**。使用時適用各自的服務條款。
+AI 讀音校對由你自己執行的 Claude Code 或 Codex 判斷，tts-polyphone 的腳本**不呼叫任何 LLM**；讀音校正工具也不需要、不呼叫任何 AI。使用時適用各自的服務條款。
 
 ## 測試素材
 
