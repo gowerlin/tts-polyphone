@@ -77,8 +77,7 @@ $P moe status            # 索引在哪裡、版本、建立時間；detect 會�
 
 ## 審訂表（選用） {#review}
 
-《國語一字多音審訂表》初稿只給連結，**工具不代為下載**：公告頁沒有載明授權條款，原址也已失效，只能從 Internet Archive 的保存檔取得
-（https://web.archive.org/web/20131008162637/http://www.edu.tw:80/FileUpload/3692-16373/Documents/polyphone10112_1020207updatemail.pdf）。
+《國語一字多音審訂表》初稿只給連結，**工具不代為下載**：公告頁沒有載明授權條款，原址也已失效，只能從 [Internet Archive 的保存檔](https://web.archive.org/web/20131008162637/http://www.edu.tw:80/FileUpload/3692-16373/Documents/polyphone10112_1020207updatemail.pdf)取得。
 要用的話自己下載，放進 `raw/` 再建索引（加 `--with pymupdf==1.24.14`）；它只供參考、不決定預期讀音，沒有它也能用 `moe-strict`。
 
 ## 刪除
