@@ -1,11 +1,11 @@
 {
   "skillVersion": "1.2.8",
   "skillTag": "skill-v1.2.8",
-  "skillReleasedAt": null,
+  "skillReleasedAt": "2026-12-30",
   "proofreadVersion": "1.2.9",
   "proofreadTag": "proofread-v1.2.9",
   "proofreadMinSkill": "1.1.0",
-  "proofreadReleasedAt": null,
+  "proofreadReleasedAt": "2026-12-30",
   "assets": {
     "skill": [
       { "name": "tts-polyphone-v1.2.8.zip", "size": 313500, "sha256": "d64efd4e88090b84d53055bc5b06cc3d9ba42dfffdeafd6e938e90228e0e1130" },
